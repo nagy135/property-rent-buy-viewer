@@ -145,6 +145,30 @@ class BuildTests(unittest.TestCase):
             ):
                 publish.publish(mode)
 
+    def test_mortgage_profile_stays_private(self):
+        data = example("buy")
+        data["viewer"]["transferTaxPct"] = 5
+        data["offers"][0].update(photos=[], noPhotos=True)
+        source = build.deployment("buy")
+        source.mkdir(parents=True)
+        (source / "listings.json").write_text(json.dumps(data))
+        profile = source / "mortgage.json"
+        defaults = {"income1": 2468, "income2": 1357, "cash": 67890}
+        profile.write_text(json.dumps(defaults))
+        page = build.build("buy")
+        private = page.with_suffix(".private.html")
+        self.assertEqual(
+            publish.embedded(private.read_bytes(), "loanDefaults"), defaults
+        )
+        self.assertEqual(publish.embedded(private.read_bytes(), "data"), data)
+        self.assertEqual(publish.embedded(page.read_bytes(), "loanDefaults"), {})
+        self.assertEqual(page.read_text(), build.render("buy", data, {}, {}))
+        profile.unlink()
+        build.build("buy")
+        self.assertFalse(private.exists())
+        rent = build.render("rent", example("rent"), {}, {})
+        self.assertNotIn("mortgage", rent.lower())
+
     def test_budget_boundaries(self):
         for mode in ("rent", "buy"):
             data = example(mode)

@@ -6,6 +6,7 @@ import hashlib
 import io
 import json
 import re
+import tempfile
 from datetime import date
 from html import escape
 from pathlib import Path
@@ -274,7 +275,7 @@ def fill(path, **values):
     )
 
 
-def render(slug, data, photos, thumbnails):
+def render(slug, data, photos, thumbnails, *, mortgage_defaults=None):
     viewer = data["viewer"]
     mode = viewer["mode"]
     buying = mode == "buy"
@@ -318,7 +319,7 @@ def render(slug, data, photos, thumbnails):
     app = fill(
         "app.js",
         CRITERIA_JS=read("criteria.js"),
-        MODE=read(f"mode/{mode}.js"),
+        MODE=read(f"mode/{mode}.js") + (read("mode/mortgage.js") if buying else ""),
         IMAGES_JS=read("images.js"),
         MAP_JS=read("map.js"),
         PLAN_JS=read("plan.js"),
@@ -334,6 +335,9 @@ def render(slug, data, photos, thumbnails):
         SLUG=slug,
         TITLE=brand + " · " + label + " · " + escape(" to ".join(data["route"])),
         STYLES="\n".join([*fonts, *map(read, styles)]),
+        MORTGAGE=fill("mode/mortgage.html", DEFAULTS=embed(mortgage_defaults or {}))
+        if buying
+        else "",
         BRAND=brand,
         MINIMUM=str(int(data["nextSearchMinimum"])),
         HELP=help_text,
@@ -366,6 +370,31 @@ def build(slug):
     tmp = page.with_suffix(".tmp")
     tmp.write_text(render(slug, data, photos, thumbnails), encoding="utf-8")
     tmp.replace(page)
+
+    # Keep personal figures out of the publishable page and listing export.
+    profile = source / "mortgage.json"
+    private = page.with_suffix(".private.html")
+    if data["viewer"]["mode"] == "buy" and profile.is_file():
+        defaults = json.loads(profile.read_text(encoding="utf-8"))
+        if (
+            not isinstance(defaults, dict)
+            or set(defaults) != {"income1", "income2", "cash"}
+            or not all(
+                type(n) in (float, int) and 0 <= n <= 1_000_000_000
+                for n in defaults.values()
+            )
+        ):
+            raise ValueError("Check income1, income2 and cash in mortgage.json")
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=DIST, delete=False
+        ) as out:
+            out.write(
+                render(slug, data, photos, thumbnails, mortgage_defaults=defaults)
+            )
+        Path(out.name).replace(private)
+        print(f"{private.name} · personal copy, keep private", flush=True)
+    else:
+        private.unlink(missing_ok=True)
     print(
         f"{page.name} · {len(data['offers'])} listings · {len(photos)} photos",
         flush=True,

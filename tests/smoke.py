@@ -54,6 +54,62 @@ def check_share(page, slug, data, live):
     assert page.locator("#modal .gallery").get_attribute("data-home") == offer["id"]
 
 
+def check_mortgage(page, home):
+    assert json.loads(page.locator("#loanDefaults").text_content()) == {}
+    page.click("#estimate")
+    dialog = page.locator("#mortgage[open]")
+    assert dialog.evaluate("el => el.scrollWidth <= el.clientWidth")
+    assert float(page.input_value("#purchase")) == home["price"] + home["extra"]
+    if home.get("hausgeld") is None:
+        assert page.input_value("#dues") == ""
+    else:
+        assert float(page.input_value("#dues")) == home["hausgeld"]
+
+    # A synthetic scenario with known fees and fully amortising instalments.
+    page.evaluate("document.querySelector('#loanFees').open = true")
+    for field, value in {
+        "transferTax": 5,
+        "registry": 2,
+        "broker": 3,
+        "purchase": 200000,
+        "cash": 40000,
+        "dues": 200,
+        "income1": 3000,
+        "income2": 1000,
+        "interest": 0,
+    }.items():
+        page.fill("#" + field, str(value))
+    assert page.inner_text("#principal") == "€180,000"
+    assert dialog.locator("tbody td:nth-child(2)").all_inner_texts() == [
+        "€500",
+        "€750",
+        "€1,500",
+    ]
+    assert dialog.locator("tbody tr").first.locator("td").all_inner_texts() == [
+        "€500",
+        "€700",
+        "17.5%",
+    ]
+    page.fill("#interest", "4")
+    assert dialog.locator("tbody td:nth-child(2)").all_inner_texts() == [
+        "€859",
+        "€1,091",
+        "€1,822",
+    ]
+    page.check("#separateFees")
+    assert page.inner_text("#principal") == "€160,000"
+    page.fill("#dues", "")
+    assert dialog.locator("tbody td:nth-child(3)").first.inner_text() == "—"
+    page.fill("#cash", "300000")
+    assert page.inner_text("#principal") == "€0"
+    page.fill("#cash", "-1")
+    assert page.is_visible("#loanError") and not page.is_visible("#loanResults")
+    dialog.locator(".loanFoot button").click()
+    assert float(page.input_value("#purchase")) == home["price"] + home["extra"]
+    dialog.locator(".mapClose svg").click()
+    assert page.is_visible("#modal") and not dialog.count()
+
+
 def check(browser, slug, live):
     data = json.loads((root / "data" / slug / "listings.json").read_text())
     url = (root / "dist" / (slug + ".html")).as_uri()
@@ -163,6 +219,10 @@ def check(browser, slug, live):
                 "document.querySelector('#cards .view img')?.naturalWidth>0"
             )
         first.locator(".foot button").click()
+        if buying:
+            check_mortgage(page, offers[0])
+        else:
+            assert not page.locator("#estimate, #mortgage").count()
         check_worth(page.locator("#modal"))
         # A hovered Worth tooltip handles Escape before the surrounding dialog.
         page.mouse.move(0, 0)
@@ -212,6 +272,10 @@ def check(browser, slug, live):
         )
     if offers:
         check_worth(page.locator("#cards article").first, touch=True)
+        if buying:
+            page.locator("#cards .foot button").first.tap()
+            check_mortgage(page, offers[0])
+            page.keyboard.press("Escape")
         check_share(page, slug, data, live)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not errors, errors

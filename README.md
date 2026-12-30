@@ -37,6 +37,14 @@ Choose a lowercase slug that starts with a letter and contains only letters, dig
 
 Use numeric euro amounts. Give a mandatory extra an `extraLabel`. Link each listing to its HTTPS source. Record exceptions in `review.issues` with evidence. Locations carry address, street, district or town precision. Optional layouts use 12-column grids and one-based photo numbers. See [build.py](build.py) for validation.
 
+### Mortgage estimates
+
+In purchase details, choose **Calculate monthly mortgage**. The calculator compares full repayment over 30, 20 and 10 years at a constant nominal annual rate. The initial 4% is an editable example. It assumes monthly payments and no remaining balance. A lender may offer a different rate or a shorter fixed-rate period.
+
+Set `viewer.transferTaxPct` in the purchase snapshot to the local transfer tax percentage. The calculator asks for a missing tax rate or an unrecognised commission. It uses the asking price plus required extras, estimates notary and registration at 2%, and takes fees from available cash unless the buyer chooses to pay them separately. An unknown Hausgeld stays blank. Income affects the displayed share of take-home pay only.
+
+For private defaults, create an ignored `data/<slug>/mortgage.json` with three numeric euro amounts named `income1`, `income2` (monthly take-home pay) and `cash` (upfront funds). The build also writes `dist/<slug>.private.html` beside the regular page. The private file contains these amounts in plain text. Keep it local and never serve the entire output directory. Only the regular page is eligible for publication. The calculator keeps edits in memory until reload and leaves listing exports and shared links unchanged.
+
 ### Worth
 
 Worth compares asking prices and terms within the same market. A 0 means definitely not worth it, 5 means fair value and 10 means an unmistakable steal. Keep budget exceptions and uncertain charges visible regardless of score. Hover over the score for a preview or select it to read the explanation. The Highest worth sort applies to the current results and keeps best-match order for ties.

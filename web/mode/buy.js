@@ -80,6 +80,11 @@ const costPanel = (o) =>
   amount("Asking price · Kaufpreis", o.price) +
   (o.extra ? amount(esc(o.extraLabel), o.extra) : "") +
   amount("Purchase before fees", price(o), "sum") +
+  '<button class="btn primary" id="estimate" aria-haspopup="dialog" aria-controls="mortgage">' +
+  icon("euro") +
+  "Calculate monthly mortgage" +
+  icon("arrow") +
+  "</button>" +
   '<div class="row"><span>Target ' +
   eur(data.budget) +
   "</span><b>" +

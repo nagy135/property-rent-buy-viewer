@@ -1,0 +1,44 @@
+<dialog id="mortgage" aria-labelledby="loanTitle" closedby="any">
+ <div class="row loanHead">
+  <div><h2 id="loanTitle">Monthly mortgage</h2><p id="loanHome"></p></div>
+  <button type="button" class="mapClose" aria-label="Close mortgage calculator" autofocus></button>
+ </div>
+ <div class="loanBody">
+  <div class="loanSummary" aria-live="polite" aria-atomic="true">
+   <p id="loanError" hidden></p>
+   <div id="loanResults">
+    <div class="row loanPrincipal"><span>Loan amount</span><strong id="principal"></strong></div>
+    <table aria-label="Monthly payments by full repayment term">
+     <thead><tr><th>Term</th><th>Mortgage</th><th>With<br>Hausgeld</th><th>Income<br>share</th></tr></thead>
+     <tbody></tbody>
+    </table>
+    <p id="incomeNote"></p>
+   </div>
+  </div>
+  <p id="cashNote"></p>
+  <div class="loanFields">
+   <label>Cash upfront (€)<input id="cash" type="number" inputmode="decimal" min="0" max="1000000000" step="any" required></label>
+   <label>Annual rate (%)<input id="interest" type="number" inputmode="decimal" min="0" max="100" step="any" value="4" required></label>
+  </div>
+  <label class="feeChoice"><input type="checkbox" id="separateFees"> Pay buying fees separately from this cash</label>
+  <div class="loanFields">
+   <label>Net pay 1 (€/month)<input id="income1" type="number" inputmode="decimal" min="0" max="1000000000" step="any" placeholder="Optional"></label>
+   <label>Net pay 2 (€/month)<input id="income2" type="number" inputmode="decimal" min="0" max="1000000000" step="any" placeholder="Optional"></label>
+   <label>Price incl. extras (€)<input id="purchase" type="number" inputmode="decimal" min="0.01" max="1000000000" step="any" required></label>
+   <label>Hausgeld (€/month)<input id="dues" type="number" inputmode="decimal" min="0" max="1000000" step="any" placeholder="Not listed"></label>
+  </div>
+  <details id="loanFees">
+   <summary>Buying fees <span id="feeTotal"></span></summary>
+   <div class="loanFields">
+    <label>Transfer tax (%)<input id="transferTax" type="number" inputmode="decimal" min="0" max="100" step="any" required></label>
+    <label>Notary &amp; registry (%)<input id="registry" type="number" inputmode="decimal" min="0" max="100" step="any" value="2" required></label>
+    <label>Buyer commission (%)<input id="broker" type="number" inputmode="decimal" min="0" max="100" step="any" required></label>
+    <p id="commissionNote"></p>
+   </div>
+   <p>Fees are estimates on the price including mandatory extras. Check the tax and commission basis before making an offer.</p>
+  </details>
+  <p class="loanFine">The example rate stays constant until the loan is fully repaid. A shorter fixed-rate period means the payment may change when you refinance. Use your lender’s nominal rate. Utilities outside Hausgeld, renovations and special assessments are excluded.</p>
+  <div class="row loanFoot"><span>Edits last until you reload.</span><button type="button" class="link">Reset estimates</button></div>
+ </div>
+</dialog>
+<script id="loanDefaults" type="application/json">/*DEFAULTS*/</script>
