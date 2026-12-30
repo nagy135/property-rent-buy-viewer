@@ -4,6 +4,9 @@
   <button type="button" class="mapClose" aria-label="Close mortgage calculator" autofocus></button>
  </div>
  <div class="loanBody">
+  <button type="button" class="metroSwitch" id="visualHelp" role="switch" aria-checked="true" aria-label="Visual help">
+   <span aria-hidden="true"></span>Visual help <small>F · Money metro</small>
+  </button>
   <div class="loanSummary" aria-live="polite" aria-atomic="true">
    <p id="loanError" hidden></p>
    <div id="loanResults">
@@ -65,6 +68,7 @@
  </div>
  <div class="loanBody">
   <p id="fieldMeaning"></p>
+  <div class="metroGraphic" id="fieldMetro" hidden></div>
   <div class="entryTip"><strong>What to enter</strong><p id="fieldEntry"></p></div>
  </div>
 </dialog>
@@ -77,6 +81,7 @@
   <p><strong>Unchecked</strong> · You pay the fees out of the amount you entered. The rest becomes your down payment.</p>
   <p><strong>Checked</strong> · You use the amount you entered for the down payment and pay the fees from other savings.</p>
   <p id="feeHelpError" hidden></p>
+  <div class="metroGraphic" id="feeMetro" hidden></div>
   <div id="feeFigures">
    <table id="feeComparison" aria-label="Cash and mortgage for each option">
     <thead><tr><th scope="col">Your costs</th><th scope="col">Unchecked</th><th scope="col">Checked</th></tr></thead>

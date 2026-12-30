@@ -294,7 +294,7 @@ def render(slug, data, photos, thumbnails, *, mortgage_defaults=None):
         "criteria.css",
     ]
     if buying:
-        styles.append("mode/buy.css")
+        styles.extend(["mode/buy.css", "mode/metro.css"])
     styles.append("theme.css")
     fonts = []
     for family, weights in (
@@ -319,7 +319,8 @@ def render(slug, data, photos, thumbnails, *, mortgage_defaults=None):
     app = fill(
         "app.js",
         CRITERIA_JS=read("criteria.js"),
-        MODE=read(f"mode/{mode}.js") + (read("mode/mortgage.js") if buying else ""),
+        MODE=read(f"mode/{mode}.js")
+        + (read("mode/metro.js") + read("mode/mortgage.js") if buying else ""),
         IMAGES_JS=read("images.js"),
         MAP_JS=read("map.js"),
         PLAN_JS=read("plan.js"),

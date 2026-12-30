@@ -115,6 +115,38 @@ function setupMortgage() {
   }
 
   const fieldHelp = $("#fieldHelp");
+  const visualHelp = $("#visualHelp");
+  visualHelp.onclick = () => {
+    const enabled = visualHelp.getAttribute("aria-checked") !== "true";
+    visualHelp.setAttribute("aria-checked", String(enabled));
+    visualHelp.querySelector("small").textContent = enabled
+      ? "F · Money metro"
+      : "Text only";
+  };
+  function showMetro(target, topic) {
+    target.replaceChildren();
+    target.hidden = visualHelp.getAttribute("aria-checked") !== "true";
+    if (target.hidden) return;
+    if (Object.values(fields).some((field) => !field.validity.valid)) {
+      target.textContent = "Check the highlighted inputs to see your diagram.";
+      return;
+    }
+    if (topic === "dues" && !fields.dues.value) {
+      target.textContent = "Enter monthly Hausgeld to see this diagram.";
+      return;
+    }
+    const separate = fields.separateFees.checked;
+    const costs = financing(separate);
+    const values = {
+      ...costs,
+      separate,
+      extra: Math.min(home.extra || 0, costs.purchase),
+    };
+    for (const field of Object.values(fields)) {
+      if (field.type === "number") values[field.id] = value(field.id) || 0;
+    }
+    drawMoneyMetro(target, topic, values);
+  }
   const fieldTitle = (input) =>
     document.getElementById(input.getAttribute("aria-labelledby"));
   const tips = {
@@ -189,6 +221,7 @@ function setupMortgage() {
         ? entry +
           ` At ${value(key)}% of ${money(value("purchase"))}, that’s about ${money((value(key) * value("purchase")) / 100)}.`
         : entry;
+      showMetro($("#fieldMetro"), key);
       fieldHelp.showModal();
       fieldHelp.scrollTop = 0;
     };
@@ -335,6 +368,7 @@ function setupMortgage() {
   };
   $("#explainFees").onclick = () => {
     explainFees();
+    showMetro($("#feeMetro"), "separateFees");
     feeHelp.showModal();
     feeHelp.scrollTop = 0;
   };

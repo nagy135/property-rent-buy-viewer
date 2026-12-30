@@ -1,0 +1,228 @@
+.metroSwitch {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  margin: -8px 0 8px;
+  width: 100%;
+  color: var(--ink);
+  font-weight: 700;
+}
+.metroSwitch span {
+  width: 42px;
+  border-radius: 20px;
+  background: var(--muted);
+  padding: 3px;
+  flex: none;
+}
+.metroSwitch span::before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  background: var(--paper);
+  border-radius: 50%;
+}
+.metroSwitch[aria-checked="true"] span {
+  background: var(--green);
+}
+.metroSwitch[aria-checked="true"] span::before {
+  transform: translateX(18px);
+}
+.metroSwitch small {
+  margin-left: auto;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+}
+.metroSwitch[aria-checked="false"] small {
+  color: var(--muted);
+}
+.metroGraphic {
+  margin: 16px auto;
+  font-size: 14px;
+  line-height: 1.42;
+  font-variant-numeric: tabular-nums;
+}
+.metroGraphic svg {
+  display: block;
+  width: 100%;
+  max-width: 350px;
+  margin: auto;
+}
+.metroGraphic p {
+  margin: 10px 0 0;
+  color: var(--muted);
+}
+.metroGraphic p b {
+  color: var(--ink);
+}
+.metro-green {
+  fill: var(--green);
+}
+.metro-warm {
+  fill: var(--rust);
+}
+.metro-pale {
+  fill: var(--pale);
+}
+.metro-none {
+  fill: none;
+}
+.metro-glow {
+  fill: color-mix(in srgb, var(--rust) var(--tint, 30%), var(--paper));
+}
+.metro-o {
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.metro-sg {
+  stroke: var(--green);
+}
+.metro-sw {
+  stroke: var(--rust);
+}
+.metroGraphic text {
+  fill: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.metroGraphic text.metro-m {
+  fill: var(--muted);
+  font-weight: 500;
+}
+.metroGraphic text.metro-tw {
+  fill: var(--rust);
+}
+.metro-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 14px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.metro-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.metro-key b {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.metro-key i {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.metro-k-green {
+  background: var(--green);
+}
+.metro-k-warm {
+  background: var(--rust);
+}
+.metro-sign {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 9px;
+  padding: 6px 12px 6px 7px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.metro-sign i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 700;
+}
+.metro-sign b {
+  margin-left: auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.metro-track {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.metro-flow {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 1 13;
+  animation: metro-flow 1.5s linear infinite;
+}
+.metro-closed {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 2 11;
+}
+.metro-stop {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 3.2;
+}
+.metro-map {
+  stroke: var(--line);
+  stroke-width: 1;
+  opacity: 0.55;
+  fill: none;
+}
+@keyframes metro-flow {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+@keyframes metro-pulse {
+  from {
+    transform: scale(0.7);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.metro-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: metro-pulse 2.6s ease-out infinite;
+}
+@media (prefers-color-scheme: dark) {
+  .metroGraphic {
+    --tint: 62%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .metroGraphic * {
+    animation: none;
+  }
+}
+@media (max-width: 365px) {
+  .metroSwitch,
+  .metroSwitch small {
+    font-size: 12px;
+  }
+}

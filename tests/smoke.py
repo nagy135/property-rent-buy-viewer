@@ -86,6 +86,13 @@ def check_mortgage(page, home):
     }.items():
         page.fill("#" + field, str(value))
     assert page.inner_text("#principal") == "€180,000"
+    switch = dialog.get_by_role("switch", name="Visual help")
+    assert switch.get_attribute("aria-checked") == "true"
+    switch.click()
+    page.click("#cashTitle")
+    assert page.is_visible("#fieldMeaning") and not page.is_visible("#fieldMetro")
+    page.keyboard.press("Escape")
+    switch.click()
     titles = dialog.locator("input").evaluate_all(
         "inputs => inputs.map(input => input.getAttribute('aria-labelledby'))"
     )
@@ -99,6 +106,8 @@ def check_mortgage(page, home):
         popup = page.locator("#fieldHelp[open]")
         assert popup.evaluate("el => el.scrollWidth <= el.clientWidth")
         explanations.add(popup.locator("h2").inner_text())
+        assert popup.locator("#fieldMetro svg").is_visible()
+        assert popup.locator("#fieldMetro svg").get_attribute("aria-label")
         assert popup.locator("#fieldMeaning").inner_text()
         entry = popup.locator("#fieldEntry").inner_text()
         assert entry
@@ -111,6 +120,7 @@ def check_mortgage(page, home):
     assert page.inner_text("#principal") == "€180,000"
     page.click("#explainFees")
     help_dialog = page.locator("#feeHelp[open]")
+    assert help_dialog.locator("#feeMetro svg").is_visible()
     assert help_dialog.evaluate("el => el.scrollWidth <= el.clientWidth")
     comparison = help_dialog.locator("#feeComparison")
     assert comparison.get_attribute("data-choice") == "unchecked"
