@@ -41,7 +41,7 @@ Use numeric euro amounts. Give a mandatory extra an `extraLabel`. Link each list
 
 Select any underlined field title to see what the value means and what to enter. The buying fees checkbox changes how the cash is used. Its title opens a comparison of both options with the current figures. Closing help keeps your edits.
 
-In purchase details, choose **Calculate monthly mortgage**. The calculator compares full repayment over 30, 20 and 10 years at a constant nominal annual rate. Each term has its own editable rate. The public calculator starts at an illustrative 4%. It assumes monthly payments and no remaining balance. A lender may offer a different rate or a shorter fixed-rate period.
+Purchase details show estimated buying fees, the total purchase cost and the same monthly payments as the mortgage calculator. Choose **Edit mortgage estimate** to change the assumptions. The calculator compares full repayment over 30, 20 and 10 years at a constant nominal annual rate. Each term has its own editable rate. The public calculator starts at an illustrative 4%. It assumes monthly payments and no remaining balance. A lender may offer a different rate or a shorter fixed-rate period.
 
 Set `viewer.transferTaxPct` in the purchase snapshot to the local transfer tax percentage. The calculator asks for a missing tax rate or an unrecognised commission. It uses the asking price plus required extras, estimates notary and registration at 2%, and takes fees from available cash unless the buyer chooses to pay them separately. The public calculator leaves an unknown Hausgeld blank. Income affects the displayed share of take-home pay only.
 

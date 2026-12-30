@@ -56,6 +56,23 @@ def check_share(page, slug, data, live):
 
 def check_mortgage(page, home):
     assert json.loads(page.locator("#loanDefaults").text_content()) == {}
+    preview = page.locator("#detailEstimate")
+
+    def check_preview():
+        assert preview.locator("table").inner_html() == page.locator(
+            "#loanResults table"
+        ).inner_html()
+        assert preview.locator(".loanPrincipal strong").text_content() == page.locator(
+            "#principal"
+        ).text_content()
+        assert preview.locator(".upfront").text_content() == page.locator(
+            "#cashNote"
+        ).text_content()
+
+    assert preview.is_visible()
+    if page.locator("#loanError").evaluate("el => el.hidden"):
+        check_preview()
+    assert page.locator("#modal .cost").evaluate("el => el.scrollWidth <= el.clientWidth")
     page.click("#estimate")
     dialog = page.locator("#mortgage[open]")
     assert dialog.evaluate("el => el.scrollWidth <= el.clientWidth")
@@ -86,6 +103,10 @@ def check_mortgage(page, home):
     }.items():
         page.fill("#" + field, str(value))
     assert page.inner_text("#principal") == "€180,000"
+    check_preview()
+    assert preview.locator(".sum b").text_content() == "€220,000"
+    if home["price"] + home["extra"] != 200000:
+        assert "€200,000" in preview.text_content()
     switch = dialog.get_by_role("switch", name="Visual help")
     assert switch.get_attribute("aria-checked") == "true"
     switch.click()
@@ -156,6 +177,10 @@ def check_mortgage(page, home):
     ]
     page.check("#separateFees")
     assert page.inner_text("#principal") == "€160,000"
+    dialog.locator(".mapClose").click()
+    assert preview.is_visible()
+    check_preview()
+    page.click("#estimate")
     page.click("#explainFees")
     assert comparison.get_attribute("data-choice") == "checked"
     help_dialog.locator(".mapClose").click()
@@ -171,6 +196,7 @@ def check_mortgage(page, home):
     assert page.inner_text("#principal") == "€0"
     page.fill("#cash", "-1")
     assert page.is_visible("#loanError") and not page.is_visible("#loanResults")
+    assert not preview.locator("table").count()
     page.click("#explainFees")
     assert "Cash upfront" in page.inner_text("#feeHelpError")
     page.keyboard.press("Escape")
@@ -178,6 +204,8 @@ def check_mortgage(page, home):
     assert float(page.input_value("#purchase")) == home["price"] + home["extra"]
     dialog.locator(".mapClose svg").click()
     assert page.is_visible("#modal") and not dialog.count()
+    if page.locator("#loanError").evaluate("el => el.hidden"):
+        check_preview()
 
 
 def check(browser, slug, live):

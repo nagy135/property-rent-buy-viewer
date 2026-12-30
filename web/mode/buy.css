@@ -32,6 +32,37 @@
 #estimate .ico:last-child {
   margin-left: auto;
 }
+#detailEstimate {
+  font-variant-numeric: tabular-nums;
+}
+#detailEstimate .loanSummary {
+  margin-top: 14px;
+  background: var(--paper);
+}
+#detailEstimate .monthlyCosts {
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+#detailEstimate .monthlyCosts span,
+#detailEstimate .upfront {
+  color: var(--muted);
+  font-size: 13px;
+}
+#detailEstimate .estimateNote {
+  font-size: 12px;
+}
+.listingCosts summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--green);
+  padding: 5px 0;
+}
+.loanSummary th small {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+}
 #mortgage,
 #fieldHelp,
 #feeHelp {

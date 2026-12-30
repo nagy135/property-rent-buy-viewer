@@ -974,6 +974,7 @@ function detail(o) {
     esc(o.source) +
     icon("out") +
     "</a></div></div>";
+  if (buying) showPurchaseEstimate(o);
   modal.append(dock);
   modal.showModal();
   modal.scrollTop = 0;

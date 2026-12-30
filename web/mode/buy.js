@@ -79,25 +79,25 @@ const costPanel = (o) =>
   '<div class="cost">' +
   amount("Asking price · Kaufpreis", o.price) +
   (o.extra ? amount(esc(o.extraLabel), o.extra) : "") +
-  amount("Purchase before fees", price(o), "sum") +
+  '<div id="detailEstimate"></div>' +
   '<button class="btn primary" id="estimate" aria-haspopup="dialog" aria-controls="mortgage">' +
   icon("euro") +
-  "Calculate monthly mortgage" +
+  "Edit mortgage estimate" +
   icon("arrow") +
   "</button>" +
-  '<div class="row"><span>Target ' +
+  '<details class="listingCosts"><summary>Listing details</summary>' +
+  '<div class="row"><span>Target before fees · ' +
   eur(data.budget) +
   "</span><b>" +
   gap(o) +
   "</b></div>" +
   amount("Price per m²", perM(o)) +
-  amount("Monthly Hausgeld", o.hausgeld) +
+  amount("Listed monthly Hausgeld", o.hausgeld) +
   '<div class="row fee"><span>Buyer commission</span><b>' +
   esc(o.commission || "Not stated") +
-  "</b></div>" +
-  "<p>" +
-  esc(o.priceNote || "") +
-  " Purchase taxes, notary, registration and any commission are separate.</p></div>" +
+  "</b></div></details>" +
+  (o.priceNote ? "<p>" + esc(o.priceNote) + "</p>" : "") +
+  "</div>" +
   (o.secondaryUrl
     ? '<p><a class="link" rel="noopener noreferrer" target="_blank" href="' +
       esc(o.secondaryUrl) +

@@ -303,6 +303,7 @@ function setupMortgage() {
             : "Illustrative rates. Enter your lender’s rates.")
       : "";
 
+    const preview = $("#detailEstimate");
     const invalid = Object.values(fields).find(
       (input) => !input.validity.valid,
     );
@@ -313,6 +314,11 @@ function setupMortgage() {
         fieldTitle(invalid).textContent + " · " + invalid.validationMessage;
       $("#feeTotal").textContent = "Check values";
       $("#cashNote").textContent = "";
+      if (preview) {
+        preview.textContent =
+          "Check the mortgage inputs to see payments. " +
+          $("#loanError").textContent;
+      }
       return;
     }
     $("#principal").textContent = money(principal);
@@ -332,7 +338,7 @@ function setupMortgage() {
       );
       const total = payment + (known ? dues : 0);
       const share = income ? ((100 * total) / income).toFixed(1) + "%" : "—";
-      return `<tr><th scope="row">${years} yr</th><td>${money(payment)}</td>
+      return `<tr><th scope="row">${years} yr<small>${value("interest" + years)}%</small></th><td>${money(payment)}</td>
         <td>${known ? money(total) : "—"}</td><td>${share}</td></tr>`;
     });
     $("#mortgage tbody").innerHTML = rows.join("");
@@ -348,16 +354,37 @@ function setupMortgage() {
     ]
       .join(" ")
       .trim();
+
+    if (preview) {
+      preview.innerHTML =
+        (purchase !== price(home)
+          ? amount("Your offer incl. extras", purchase)
+          : "") +
+        amount("Estimated buying fees", Math.round(fees)) +
+        amount("Total incl. buying fees", Math.round(purchase + fees), "sum") +
+        '<p class="upfront"></p>' +
+        '<div class="loanSummary">' +
+        '<div class="row loanPrincipal"><span>Loan amount</span><strong>' +
+        money(principal) +
+        "</strong></div>" +
+        '<div class="row monthlyCosts"><b>Monthly payments</b><span></span></div>' +
+        '<p class="estimateNote"></p></div>';
+      preview.querySelector(".upfront").textContent =
+        $("#cashNote").textContent;
+      preview.querySelector(".monthlyCosts span").textContent = known
+        ? `${estimated ? "Est. " : ""}Hausgeld ${money(dues)}`
+        : "Hausgeld unknown";
+      const note = preview.querySelector(".estimateNote");
+      note.before($("#loanResults table").cloneNode(true));
+      note.textContent =
+        $("#incomeNote").textContent +
+        (!market && !overrides.size ? " Interest rates are illustrative." : "");
+    }
   }
 
   resetHousehold();
   $("#modal").addEventListener("click", (event) => {
     if (!event.target.closest("#estimate")) return;
-    if (home !== selected) {
-      home = selected;
-      $("#loanHome").textContent = home.town + " · " + home.title;
-      resetHome();
-    }
     dialog.showModal();
     dialog.scrollTop = 0;
   });
@@ -384,5 +411,14 @@ function setupMortgage() {
     resetHome();
     dialog.scrollTop = 0;
   };
+  return (offer) => {
+    if (home !== offer) {
+      home = offer;
+      $("#loanHome").textContent = home.town + " · " + home.title;
+      resetHome();
+    } else {
+      update();
+    }
+  };
 }
-setupMortgage();
+const showPurchaseEstimate = setupMortgage();
