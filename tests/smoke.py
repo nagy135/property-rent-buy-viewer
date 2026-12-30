@@ -59,9 +59,13 @@ def check_mortgage(page, home):
     page.click("#estimate")
     dialog = page.locator("#mortgage[open]")
     assert dialog.evaluate("el => el.scrollWidth <= el.clientWidth")
+    assert page.input_value("#income1") == page.input_value("#income2") == ""
+    assert page.input_value("#cash") == "0"
     assert float(page.input_value("#purchase")) == home["price"] + home["extra"]
     if home.get("hausgeld") is None:
-        assert page.input_value("#dues") == ""
+        if page.input_value("#dues"):
+            assert page.is_visible("#duesNote")
+            assert "estimated Hausgeld" in page.inner_text("#incomeNote")
     else:
         assert float(page.input_value("#dues")) == home["hausgeld"]
 
@@ -76,10 +80,53 @@ def check_mortgage(page, home):
         "dues": 200,
         "income1": 3000,
         "income2": 1000,
-        "interest": 0,
+        "interest10": 0,
+        "interest20": 0,
+        "interest30": 0,
     }.items():
         page.fill("#" + field, str(value))
     assert page.inner_text("#principal") == "€180,000"
+    titles = dialog.locator("input").evaluate_all(
+        "inputs => inputs.map(input => input.getAttribute('aria-labelledby'))"
+    )
+    assert len(set(titles)) == len(titles) == 12 and "explainFees" in titles
+    titles.remove("explainFees")
+    explanations = set()
+    for title in [*titles, "interestTitle"]:
+        trigger = dialog.locator(f"button#{title}")
+        assert trigger.locator("svg").is_visible()
+        trigger.click()
+        popup = page.locator("#fieldHelp[open]")
+        assert popup.evaluate("el => el.scrollWidth <= el.clientWidth")
+        explanations.add(popup.locator("h2").inner_text())
+        assert popup.locator("#fieldMeaning").inner_text()
+        entry = popup.locator("#fieldEntry").inner_text()
+        assert entry
+        if title == "brokerTitle":
+            assert "€6,000" in entry
+        page.keyboard.press("Escape")
+        assert not popup.count() and dialog.is_visible()
+        assert trigger.evaluate("el => el === document.activeElement")
+    assert len(explanations) == 12
+    assert page.inner_text("#principal") == "€180,000"
+    page.click("#explainFees")
+    help_dialog = page.locator("#feeHelp[open]")
+    assert help_dialog.evaluate("el => el.scrollWidth <= el.clientWidth")
+    comparison = help_dialog.locator("#feeComparison")
+    assert comparison.get_attribute("data-choice") == "unchecked"
+    assert comparison.locator("tbody td").all_inner_texts() == [
+        "€20,000", "€40,000",
+        "€20,000", "€20,000",
+        "€40,000", "€60,000",
+        "€180,000", "€160,000",
+    ]
+    assert help_dialog.locator("dd").all_inner_texts() == [
+        "€10,000", "€4,000", "€6,000", "€20,000",
+    ]
+    page.keyboard.press("Escape")
+    assert not help_dialog.count() and dialog.is_visible()
+    assert page.locator("#explainFees:focus").count()
+    assert not page.is_checked("#separateFees")
     assert dialog.locator("tbody td:nth-child(2)").all_inner_texts() == [
         "€500",
         "€750",
@@ -90,7 +137,8 @@ def check_mortgage(page, home):
         "€700",
         "17.5%",
     ]
-    page.fill("#interest", "4")
+    for term in (10, 20, 30):
+        page.fill(f"#interest{term}", "4")
     assert dialog.locator("tbody td:nth-child(2)").all_inner_texts() == [
         "€859",
         "€1,091",
@@ -98,12 +146,24 @@ def check_mortgage(page, home):
     ]
     page.check("#separateFees")
     assert page.inner_text("#principal") == "€160,000"
+    page.click("#explainFees")
+    assert comparison.get_attribute("data-choice") == "checked"
+    help_dialog.locator(".mapClose").click()
+    assert page.is_checked("#separateFees")
+    page.click("#resetRates")
+    assert page.locator("#resetRates").is_hidden()
+    assert page.locator(".loanRates input").evaluate_all(
+        "inputs => inputs.every(el => el.value !== '' && el.validity.valid)"
+    )
     page.fill("#dues", "")
     assert dialog.locator("tbody td:nth-child(3)").first.inner_text() == "—"
     page.fill("#cash", "300000")
     assert page.inner_text("#principal") == "€0"
     page.fill("#cash", "-1")
     assert page.is_visible("#loanError") and not page.is_visible("#loanResults")
+    page.click("#explainFees")
+    assert "Cash upfront" in page.inner_text("#feeHelpError")
+    page.keyboard.press("Escape")
     dialog.locator(".loanFoot button").click()
     assert float(page.input_value("#purchase")) == home["price"] + home["extra"]
     dialog.locator(".mapClose svg").click()

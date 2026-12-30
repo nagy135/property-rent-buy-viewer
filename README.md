@@ -39,11 +39,15 @@ Use numeric euro amounts. Give a mandatory extra an `extraLabel`. Link each list
 
 ### Mortgage estimates
 
-In purchase details, choose **Calculate monthly mortgage**. The calculator compares full repayment over 30, 20 and 10 years at a constant nominal annual rate. The initial 4% is an editable example. It assumes monthly payments and no remaining balance. A lender may offer a different rate or a shorter fixed-rate period.
+Select any underlined field title to see what the value means and what to enter. The buying fees checkbox changes how the cash is used. Its title opens a comparison of both options with the current figures. Closing help keeps your edits.
 
-Set `viewer.transferTaxPct` in the purchase snapshot to the local transfer tax percentage. The calculator asks for a missing tax rate or an unrecognised commission. It uses the asking price plus required extras, estimates notary and registration at 2%, and takes fees from available cash unless the buyer chooses to pay them separately. An unknown Hausgeld stays blank. Income affects the displayed share of take-home pay only.
+In purchase details, choose **Calculate monthly mortgage**. The calculator compares full repayment over 30, 20 and 10 years at a constant nominal annual rate. Each term has its own editable rate. The public calculator starts at an illustrative 4%. It assumes monthly payments and no remaining balance. A lender may offer a different rate or a shorter fixed-rate period.
+
+Set `viewer.transferTaxPct` in the purchase snapshot to the local transfer tax percentage. The calculator asks for a missing tax rate or an unrecognised commission. It uses the asking price plus required extras, estimates notary and registration at 2%, and takes fees from available cash unless the buyer chooses to pay them separately. The public calculator leaves an unknown Hausgeld blank. Income affects the displayed share of take-home pay only.
 
 For private defaults, create an ignored `data/<slug>/mortgage.json` with three numeric euro amounts named `income1`, `income2` (monthly take-home pay) and `cash` (upfront funds). The build also writes `dist/<slug>.private.html` beside the regular page. The private file contains these amounts in plain text. Keep it local and never serve the entire output directory. Only the regular page is eligible for publication. The calculator keeps edits in memory until reload and leaves listing exports and shared links unchanged.
+
+The private profile may also include a dated `rates` object with `asOf`, `sources` (name, HTTPS URL and note) and `bands`. Each band sets an inclusive `maxShare` of the price financed and nominal annual percentages under `10`, `20` and `30`. Order bands by increasing share through 100%. Update the date, assumptions and sources when refreshing the rates. The calculator keeps edited rates across homes until reset. With a rate profile, missing monthly Hausgeld is estimated from the median listed amount per square metre in this gallery and labelled in the calculator. Neither the rates nor estimates change the listing export.
 
 ### Worth
 

@@ -39,3 +39,5 @@ The publisher uses curl to check each extensionless response for HTTP 200, HTML 
 Keep household inputs in the ignored `data/<slug>/mortgage.json` only. The optional `dist/<slug>.private.html` embeds them in plain text. Never upload that file or sync the whole output directory. The regular purchase page must have an empty `loanDefaults` object. The transfer tax setting belongs in the purchase snapshot under `viewer.transferTaxPct`.
 
 For a purchase-only release, run the shared build and local checks above for both modes. After pushing and verifying the branch, run `python publish.py kinzigtal-buy` followed by `python tests/smoke.py --channel chrome --live kinzigtal-buy`. Check the live calculator on desktop and mobile, including the absence of personal defaults. Leave rentals untouched.
+
+The purchase smoke test opens each calculator explanation on desktop and mobile, checks focus after closing, and verifies that the public page starts with empty incomes and zero upfront cash. Run it against the regular page even when a private build exists. Keep private rate sources and household figures out of help text and test fixtures.

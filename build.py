@@ -354,6 +354,22 @@ def render(slug, data, photos, thumbnails, *, mortgage_defaults=None):
     )
 
 
+def validate_rates(market):
+    date.fromisoformat(market["asOf"])
+    assert market["sources"]
+    for source in market["sources"]:
+        url = urlsplit(source["url"])
+        assert url.scheme == "https" and url.hostname
+        assert source["name"].strip() and source["note"].strip()
+    previous = 0
+    for band in market["bands"]:
+        assert previous < band["maxShare"] <= 100
+        previous = band["maxShare"]
+        for term in ("10", "20", "30"):
+            assert type(band[term]) in (int, float) and 0 <= band[term] <= 100
+    assert previous == 100
+
+
 def build(slug):
     source = deployment(slug).resolve()
     data = json.loads((source / "listings.json").read_text(encoding="utf-8"))
@@ -378,13 +394,16 @@ def build(slug):
         defaults = json.loads(profile.read_text(encoding="utf-8"))
         if (
             not isinstance(defaults, dict)
-            or set(defaults) != {"income1", "income2", "cash"}
+            or set(defaults) - {"rates"} != {"income1", "income2", "cash"}
             or not all(
                 type(n) in (float, int) and 0 <= n <= 1_000_000_000
-                for n in defaults.values()
+                for key, n in defaults.items()
+                if key != "rates"
             )
         ):
             raise ValueError("Check income1, income2 and cash in mortgage.json")
+        if "rates" in defaults:
+            validate_rates(defaults["rates"])
         with tempfile.NamedTemporaryFile(
             mode="w", encoding="utf-8", dir=DIST, delete=False
         ) as out:

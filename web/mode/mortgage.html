@@ -17,28 +17,77 @@
   </div>
   <p id="cashNote"></p>
   <div class="loanFields">
-   <label>Cash upfront (€)<input id="cash" type="number" inputmode="decimal" min="0" max="1000000000" step="any" required></label>
-   <label>Annual rate (%)<input id="interest" type="number" inputmode="decimal" min="0" max="100" step="any" value="4" required></label>
+   <div class="loanField"><button type="button" class="loanHint" id="cashTitle">Cash upfront (€)</button><input id="cash" type="number" inputmode="decimal" min="0" max="1000000000" step="any" required aria-labelledby="cashTitle"></div>
+   <div class="loanField"><button type="button" class="loanHint" id="purchaseTitle">Price incl. extras (€)</button><input id="purchase" type="number" inputmode="decimal" min="0.01" max="1000000000" step="any" required aria-labelledby="purchaseTitle"></div>
   </div>
-  <label class="feeChoice"><input type="checkbox" id="separateFees"> Pay buying fees separately from this cash</label>
+  <div class="feeOption">
+   <label class="feeChoice"><input type="checkbox" id="separateFees" aria-labelledby="explainFees"></label>
+   <button id="explainFees" class="loanHint" type="button" aria-haspopup="dialog" aria-controls="feeHelp">Pay buying fees separately from this cash</button>
+  </div>
   <div class="loanFields">
-   <label>Net pay 1 (€/month)<input id="income1" type="number" inputmode="decimal" min="0" max="1000000000" step="any" placeholder="Optional"></label>
-   <label>Net pay 2 (€/month)<input id="income2" type="number" inputmode="decimal" min="0" max="1000000000" step="any" placeholder="Optional"></label>
-   <label>Price incl. extras (€)<input id="purchase" type="number" inputmode="decimal" min="0.01" max="1000000000" step="any" required></label>
-   <label>Hausgeld (€/month)<input id="dues" type="number" inputmode="decimal" min="0" max="1000000" step="any" placeholder="Not listed"></label>
+   <div class="loanField"><button type="button" class="loanHint" id="income1Title">Net pay 1 (€/month)</button><input id="income1" type="number" inputmode="decimal" min="0" max="1000000000" step="any" placeholder="Optional" aria-labelledby="income1Title"></div>
+   <div class="loanField"><button type="button" class="loanHint" id="income2Title">Net pay 2 (€/month)</button><input id="income2" type="number" inputmode="decimal" min="0" max="1000000000" step="any" placeholder="Optional" aria-labelledby="income2Title"></div>
+   <div class="loanField"><button type="button" class="loanHint" id="duesTitle">Hausgeld (€/month)</button><input id="dues" type="number" inputmode="decimal" min="0" max="1000000" step="any" placeholder="Not listed" aria-labelledby="duesTitle"></div>
+   <p id="duesNote" class="loanFine" hidden></p>
   </div>
+  <div class="row rateHead">
+   <button type="button" class="loanHint" id="interestTitle">Annual interest (%)</button>
+   <button type="button" class="link" id="resetRates" hidden>Use market rates</button>
+  </div>
+  <div class="loanFields loanRates">
+   <div class="loanField"><button type="button" class="loanHint" id="interest30Title">30 years</button><input id="interest30" type="number" inputmode="decimal" min="0" max="100" step="any" required aria-labelledby="interest30Title"></div>
+   <div class="loanField"><button type="button" class="loanHint" id="interest20Title">20 years</button><input id="interest20" type="number" inputmode="decimal" min="0" max="100" step="any" required aria-labelledby="interest20Title"></div>
+   <div class="loanField"><button type="button" class="loanHint" id="interest10Title">10 years</button><input id="interest10" type="number" inputmode="decimal" min="0" max="100" step="any" required aria-labelledby="interest10Title"></div>
+  </div>
+  <p id="rateNote" class="loanFine"></p>
+  <details id="rateInfo" hidden>
+   <summary>Rate sources · <span id="rateDate"></span></summary>
+   <p>These are advertised nominal rates for example borrowers. Your lender may quote different rates depending on the property, loan size, residency and credit review.</p>
+  </details>
   <details id="loanFees">
    <summary>Buying fees <span id="feeTotal"></span></summary>
    <div class="loanFields">
-    <label>Transfer tax (%)<input id="transferTax" type="number" inputmode="decimal" min="0" max="100" step="any" required></label>
-    <label>Notary &amp; registry (%)<input id="registry" type="number" inputmode="decimal" min="0" max="100" step="any" value="2" required></label>
-    <label>Buyer commission (%)<input id="broker" type="number" inputmode="decimal" min="0" max="100" step="any" required></label>
+    <div class="loanField"><button type="button" class="loanHint" id="transferTaxTitle">Transfer tax (%)</button><input id="transferTax" type="number" inputmode="decimal" min="0" max="100" step="any" required aria-labelledby="transferTaxTitle"></div>
+    <div class="loanField"><button type="button" class="loanHint" id="registryTitle">Notary &amp; registry (%)</button><input id="registry" type="number" inputmode="decimal" min="0" max="100" step="any" value="2" required aria-labelledby="registryTitle"></div>
+    <div class="loanField"><button type="button" class="loanHint" id="brokerTitle">Buyer commission (%)</button><input id="broker" type="number" inputmode="decimal" min="0" max="100" step="any" required aria-labelledby="brokerTitle"></div>
     <p id="commissionNote"></p>
    </div>
    <p>Fees are estimates on the price including mandatory extras. Check the tax and commission basis before making an offer.</p>
   </details>
-  <p class="loanFine">The example rate stays constant until the loan is fully repaid. A shorter fixed-rate period means the payment may change when you refinance. Use your lender’s nominal rate. Utilities outside Hausgeld, renovations and special assessments are excluded.</p>
+  <p class="loanFine">Each rate is held constant until full repayment. A shorter fixed-rate period means the payment may change when you refinance. Use your lender’s nominal rate. Utilities outside Hausgeld, renovations and special assessments are excluded.</p>
   <div class="row loanFoot"><span>Edits last until you reload.</span><button type="button" class="link">Reset estimates</button></div>
+ </div>
+</dialog>
+<dialog id="fieldHelp" aria-labelledby="fieldHelpTitle" aria-describedby="fieldMeaning fieldEntry" closedby="any">
+ <div class="row loanHead">
+  <h2 id="fieldHelpTitle"></h2>
+  <button type="button" class="mapClose" aria-label="Close field explanation" autofocus></button>
+ </div>
+ <div class="loanBody">
+  <p id="fieldMeaning"></p>
+  <div class="entryTip"><strong>What to enter</strong><p id="fieldEntry"></p></div>
+ </div>
+</dialog>
+<dialog id="feeHelp" aria-labelledby="feeHelpTitle" closedby="any">
+ <div class="row loanHead">
+  <h2 id="feeHelpTitle">How buying fees work</h2>
+  <button type="button" class="mapClose" aria-label="Close buying fees explanation" autofocus></button>
+ </div>
+ <div class="loanBody">
+  <p><strong>Unchecked</strong> · You pay the fees out of the amount you entered. The rest becomes your down payment.</p>
+  <p><strong>Checked</strong> · You use the amount you entered for the down payment and pay the fees from other savings.</p>
+  <p id="feeHelpError" hidden></p>
+  <div id="feeFigures">
+   <table id="feeComparison" aria-label="Cash and mortgage for each option">
+    <thead><tr><th scope="col">Your costs</th><th scope="col">Unchecked</th><th scope="col">Checked</th></tr></thead>
+    <tbody></tbody>
+   </table>
+   <p id="feeDifference"></p>
+   <h3>Estimated buying fees</h3>
+   <p class="loanFine" id="feeBasis"></p>
+   <dl id="feeBreakdown"></dl>
+   <p class="loanFine">You can edit these percentages under Buying fees in the calculator.</p>
+  </div>
  </div>
 </dialog>
 <script id="loanDefaults" type="application/json">/*DEFAULTS*/</script>

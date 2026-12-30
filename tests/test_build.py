@@ -163,6 +163,23 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(publish.embedded(private.read_bytes(), "data"), data)
         self.assertEqual(publish.embedded(page.read_bytes(), "loanDefaults"), {})
         self.assertEqual(page.read_text(), build.render("buy", data, {}, {}))
+        rates = {
+            "asOf": "2026-01-01",
+            "sources": [
+                {"url": "https://example.invalid/", "name": "Example", "note": "Test"}
+            ],
+            "bands": [{"maxShare": 100, "10": 3, "20": 4, "30": 5}],
+        }
+        profile.write_text(json.dumps({**defaults, "rates": rates}))
+        build.build("buy")
+        self.assertEqual(
+            publish.embedded(private.read_bytes(), "loanDefaults")["rates"], rates
+        )
+        self.assertEqual(page.read_text(), build.render("buy", data, {}, {}))
+        self.assertEqual(publish.embedded(private.read_bytes(), "data"), data)
+        rates["bands"][0]["maxShare"] = 90
+        with self.assertRaises(AssertionError):
+            build.validate_rates(rates)
         profile.unlink()
         build.build("buy")
         self.assertFalse(private.exists())
