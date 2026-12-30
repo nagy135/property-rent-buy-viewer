@@ -153,6 +153,28 @@ class BuildTests(unittest.TestCase):
             with self.assertRaises(AssertionError):
                 build.validate(data)
 
+    def test_worth_requires_a_complete_snapshot(self):
+        data = example("rent")
+        offer = data["offers"][0]
+        data["worthMethod"] = "Average of independent ratings."
+        with self.assertRaises(AssertionError):
+            build.validate(data)
+        for score in [0, 6.7, 10]:
+            offer["worth"] = {"score": score, "reason": "Includes parking."}
+            build.validate(data)
+        for score in [-1, 10.1, 6.71, True, None, "5", float("nan")]:
+            offer["worth"]["score"] = score
+            with self.subTest(score=score), self.assertRaises(AssertionError):
+                build.validate(data)
+        for reason in ["  ", None, 1]:
+            offer["worth"] = {"score": 5, "reason": reason}
+            with self.subTest(reason=reason), self.assertRaises(AssertionError):
+                build.validate(data)
+        offer["worth"] = {"score": 5, "reason": "Includes parking."}
+        del data["worthMethod"]
+        with self.assertRaises(AssertionError):
+            build.validate(data)
+
     def test_unsafe_inputs(self):
         for slug in ["../bad", "-option", "a;whoami", "A", "a/b"]:
             with self.assertRaises(ValueError):

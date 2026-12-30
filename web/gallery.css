@@ -578,6 +578,8 @@ body:has(dialog[open]) {
   display: flex;
   height: 0;
   justify-content: flex-end;
+  gap: 8px;
+  padding-right: 12px;
 }
 .close button {
   background: white;
@@ -586,8 +588,25 @@ body:has(dialog[open]) {
   border-radius: 50%;
   width: 38px;
   height: 38px;
-  margin: 12px;
+  margin-top: 12px;
   box-shadow: 0 1px 8px #0002;
+}
+.close .share {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  padding: 0 14px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+@media (pointer: coarse) {
+  .close button {
+    width: 44px;
+    height: 44px;
+  }
 }
 dialog .gallery {
   height: min(45dvh, 460px);
@@ -1599,4 +1618,125 @@ section.review {
   #viewer .review:is(.risk, .breach) {
     padding: 5px 6px;
   }
+}
+
+.placeWorth {
+  position: relative;
+  margin: 6px 0;
+}
+.placeWorth button.loc {
+  min-width: 0;
+  align-self: center;
+  overflow-wrap: anywhere;
+}
+.content .placeWorth .loc,
+.detail .placeWorth .loc,
+#viewer .placeWorth .loc {
+  margin: 0;
+}
+.worth {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 5px;
+  min-height: 36px;
+  padding: 4px 9px;
+  border-radius: 10px;
+  background: var(--pale);
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+}
+.worth b {
+  font-size: 16px;
+}
+.worth small {
+  font-size: 12px;
+  font-weight: 500;
+}
+.worth .ico {
+  width: 15px;
+  height: 15px;
+}
+.worth:is(:hover, :focus-visible) {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.worthTip {
+  display: none;
+  position: absolute;
+  z-index: 4;
+  right: 0;
+  top: 100%;
+  width: min(100%, 340px);
+  padding: 12px 14px;
+  border-radius: 10px;
+  color: var(--cream);
+  background: var(--ink);
+  text-align: left;
+  font-size: 14px;
+  font-weight: 400;
+  box-shadow: 0 4px 14px #0002;
+}
+@media (hover: hover) {
+  .worth:hover .worthTip:not([hidden]) {
+    display: block;
+  }
+}
+@media (pointer: coarse) {
+  .worth {
+    min-height: 44px;
+  }
+}
+#worthDialog {
+  width: min(460px, 94vw);
+  padding: clamp(16px, 5vw, 26px);
+}
+#worthDialog h2 {
+  font: normal 30px/1.2 var(--serif);
+}
+#worthHome {
+  margin-top: 4px;
+  color: var(--muted);
+}
+.worthScale {
+  position: relative;
+  margin: 24px 6px 10px;
+  height: 6px;
+  border-radius: 6px;
+  background: linear-gradient(to right, var(--green) var(--score), var(--line) var(--score));
+}
+.worthScale::after {
+  content: "";
+  position: absolute;
+  left: var(--score);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--green);
+  border: 2px solid var(--surface, white);
+}
+.worthLabels {
+  font-size: 12px;
+  color: var(--muted);
+}
+.worthLabels span:first-child,
+.worthLabels span:last-child {
+  flex: 1;
+}
+.worthLabels span:last-child {
+  text-align: right;
+}
+#worthReason {
+  margin: 20px 0;
+  font-size: 17px;
+}
+#worthMethod {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
 }

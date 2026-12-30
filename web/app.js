@@ -38,6 +38,8 @@ const icons = {
   noCooker: "M4 5v16h16M8 5h12v12M4 10h6m5 0h5M8 14h5l3 3v1H8zM2 2l20 20",
   unknown:
     "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14M12 17h.01",
+  info: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v5m0-9v.3",
+  share: "M12 15V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3",
   star: "M12 2.2l3.03 6.14 6.78.99-4.91 4.78 1.16 6.75L12 17.67l-6.06 3.19 1.16-6.75-4.91-4.78 6.78-.99Z",
   pin: "M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
   down: "m6 9 6 6 6-6",
@@ -320,6 +322,7 @@ $("#filters").innerHTML =
   '<button id="centre" aria-pressed="false" class="toggle" title="The ad describes a central location or a short walk to the old town."><span class="switch"></span>Central only</button></div>';
 $("#sort").innerHTML = selector("order", "sort", "Sort listings", [
   ["best", "Best match"],
+  ...(data.worthMethod ? [["worth", "Highest worth"]] : []),
   ["low", "Lowest price"],
   ["high", "Highest price"],
   ...(buying ? [["unit", "Lowest €/m²"]] : []),
@@ -425,6 +428,27 @@ function gallery(o, large = false) {
     "</div>"
   );
 }
+const worthDialog = $("#worthDialog"),
+  closeWorth = worthDialog.querySelector("button");
+$("#worthHelp").hidden = !data.worthMethod;
+$("#worthMethod").textContent = data.worthMethod || "";
+closeWorth.innerHTML = icon("close");
+closeWorth.onclick = () => worthDialog.close();
+function dismissWorthTip(button) {
+  const tip = button.querySelector(".worthTip");
+  tip.hidden = true;
+  button.addEventListener("pointerleave", () => (tip.hidden = false), {
+    once: true,
+  });
+}
+function showWorth(o) {
+  $("#worthHeading").textContent = "Worth " + o.worth.score.toFixed(1) + "/10";
+  $("#worthHome").textContent = o.title + " · " + o.town;
+  $("#worthReason").textContent = o.worth.reason;
+  worthDialog.style.setProperty("--score", o.worth.score * 10 + "%");
+  worthDialog.showModal();
+  worthDialog.scrollTop = 0;
+}
 function locationLine(o, full = false) {
   const town = (!full && data.viewer.shortNames?.[o.town]) || o.town;
   const area = o.area === o.town ? "" : o.area;
@@ -449,7 +473,7 @@ function locationLine(o, full = false) {
       (area ? " · " + esc(area) : "");
     label += ". " + info;
   }
-  return (
+  const locationButton =
     '<button class="loc" data-action="location" data-location="' +
     o.id +
     '" title="Show on map" aria-label="' +
@@ -458,8 +482,15 @@ function locationLine(o, full = false) {
     icon("pin") +
     "<span>" +
     text +
-    "</span></button>"
-  );
+    "</span></button>";
+  if (!o.worth) return locationButton;
+  const score = o.worth.score.toFixed(1);
+  return `<div class="row placeWorth">${locationButton}
+    <button class="worth" data-action="worth" aria-haspopup="dialog"
+      aria-label="Worth ${score} out of 10. Show explanation">
+      Worth <b>${score}<small>/10</small></b> ${icon("info")}
+      <span class="worthTip" aria-hidden="true">${esc(o.worth.reason)}</span>
+    </button></div>`;
 }
 function kitchenLabel(k) {
   switch (k.status) {
@@ -663,6 +694,44 @@ $("#dismiss").onclick = () => manual.close();
 manual.addEventListener("close", () => {
   $("#exportText").value = "";
 });
+function manualCopy(heading, value) {
+  $("#copyHeading").textContent = heading;
+  const area = $("#exportText");
+  area.value = value;
+  manual.showModal();
+  area.focus();
+  area.select();
+  area.setSelectionRange(0, value.length);
+}
+function offerLink(o) {
+  // An offline preview has no public gallery URL. Never share a local path.
+  if (location.protocol === "file:") return o.url;
+  const url = new URL(location.href);
+  url.search = "";
+  url.hash = "";
+  if (o.group !== "new") url.searchParams.set("group", o.group);
+  url.searchParams.set("home", o.id);
+  return url.href;
+}
+async function shareOffer(o, button) {
+  const url = offerLink(o);
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: o.title + " · " + o.town, url });
+      return;
+    } catch (error) {
+      if (error.name === "AbortError") return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    const label = button.querySelector("span");
+    label.textContent = "Link copied";
+    setTimeout(() => (label.textContent = "Share"), 2500);
+  } catch {
+    if (modal.open && button.isConnected) manualCopy("Copy offer link", url);
+  }
+}
 function favouriteRequest() {
   const picks = [...saved].map((id) => byId.get(id)).filter(Boolean);
   const lines = picks.map((o) =>
@@ -680,6 +749,7 @@ function favouriteRequest() {
       o.sqm + " m²",
       o.floor,
       exportPrice(o),
+      o.worth && "Worth " + o.worth.score.toFixed(1) + "/10 · " + o.worth.reason,
       o.available,
       kitchenLabel(o.kitchen),
       o.features.filter((f) => f !== "Kitchen").join(", "),
@@ -721,12 +791,7 @@ $("#copyFav").onclick = async () => {
       $("#copyStatus").textContent = "";
     }, 4700);
   } catch {
-    const area = $("#exportText");
-    area.value = value;
-    manual.showModal();
-    area.focus();
-    area.select();
-    area.setSelectionRange(0, value.length);
+    manualCopy("Copy your favourites", value);
   }
 };
 function updateSaved() {
@@ -804,6 +869,7 @@ function render() {
       (!onlySaved || saved.has(o.id)),
   );
   const cmp = {
+    worth: (a, b) => b.worth.score - a.worth.score,
     ...(buying ? { unit: (a, b) => perM(a) - perM(b) } : {}),
     low: (a, b) => price(a) - price(b),
     high: (a, b) => price(b) - price(a),
@@ -892,7 +958,10 @@ function detail(o) {
   selected = o;
   modal.classList.remove("zoom");
   modal.innerHTML =
-    '<div class="close"><button aria-label="Close details" data-action="close">' +
+    '<div class="close"><button class="share" data-action="share">' +
+    icon("share") +
+    '<span aria-live="polite">Share</span></button>' +
+    '<button aria-label="Close details" data-action="close" autofocus>' +
     icon("close") +
     "</button></div>" +
     gallery(o, true) +
@@ -992,6 +1061,13 @@ document.addEventListener("click", (e) => {
     case "detail":
       detail(o);
       break;
+    case "share":
+      shareOffer(o, el);
+      break;
+    case "worth":
+      dismissWorthTip(el);
+      showWorth(o);
+      break;
     case "review":
       detail(o);
       modal.querySelector(".review").focus({ preventScroll: true });
@@ -1029,8 +1105,17 @@ modal.addEventListener("click", (e) => {
   }
 });
 document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    const tip = $(".worth:hover .worthTip");
+    if (tip?.getClientRects().length) {
+      e.preventDefault();
+      dismissWorthTip(tip.closest("button"));
+      return;
+    }
+  }
   if (
     modal.open &&
+    !worthDialog.open &&
     !$("#locationDialog").open &&
     !$("#manual").open &&
     !$("#planDialog").open &&

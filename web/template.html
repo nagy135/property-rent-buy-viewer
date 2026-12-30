@@ -64,6 +64,7 @@
 </div>
 <p id="favTip" hidden>Favourites are saved in this browser across listing updates. Copy your favourites and paste them into the chat to search for at least /*MINIMUM*/ similar homes. The button includes all favourites in the current list, even those hidden by filters.</p><section class="grid" id="cards"></section>
 <details class="help"><summary>How to read these listings</summary>
+<p id="worthHelp" hidden>Worth compares value for money across similar offers in this gallery. Hover over a score or tap it to see why. Choose Highest worth to rank your current results by score.</p>
 <p>Red notes show the trade-offs for each home. “/*BREACH*/” marks a broken requirement. “Unconfirmed” means a requirement still needs verification. “Check” flags a cost, restriction or uncertainty worth checking. “Trade-off” marks a preference such as three rooms or 70 m². Select a note to see the reasons. A smaller three-room home is allowed. Two and two-and-a-half room homes under /*SMALL_LIMIT*/ m² are flagged.</p>
 <p>Some pictures are visualisations. A floor plan percentage is a judgement about the layout. Choose Original plan where available to compare the advertiser’s drawing. Camera symbols show estimated viewpoints, with directions relative to the sketch.</p>
 <p>The number in parentheses after a town name is its population, including all districts. Hover over the number for the reference date. The downloadable JSON links to the official figures for each municipality.</p>
@@ -92,10 +93,18 @@
  <div id="viewerStage"></div>
  <div id="viewerHelp"><span><kbd>←</kbd><kbd>→</kbd> Photos</span><span><kbd>↑</kbd><kbd>↓</kbd> or scroll for apartments</span><span><kbd>S</kbd> Star / unstar</span><span><kbd>Esc</kbd> Back to list</span></div>
 </dialog>
-<dialog id="manual" aria-labelledby="copyHeading"><h2 id="copyHeading">Copy your favourites</h2>
-<p>Automatic copying was blocked. Select the text below, copy it and paste it into the chat.</p>
-<textarea id="exportText" readonly aria-label="Favourites for the next search"></textarea><button class="btn primary" id="dismiss">Done</button></dialog>
+<dialog id="manual" aria-labelledby="copyHeading"><h2 id="copyHeading"></h2>
+<p>Automatic copying was blocked. Select and copy the text below.</p>
+<textarea id="exportText" readonly aria-labelledby="copyHeading"></textarea><button class="btn primary" id="dismiss">Done</button></dialog>
 <dialog id="modal"  aria-labelledby="modalTitle"></dialog>
+<dialog id="worthDialog" aria-labelledby="worthHeading" aria-describedby="worthReason" closedby="any">
+ <div class="row"><h2 id="worthHeading"></h2><button class="mapClose" aria-label="Close Worth explanation" autofocus></button></div>
+ <p id="worthHome"></p>
+ <div class="worthScale" aria-hidden="true"></div>
+ <div class="row worthLabels"><span>0 · Not worth it</span><span>5 · Fair</span><span>10 · A steal</span></div>
+ <p id="worthReason"></p>
+ <p id="worthMethod"></p>
+</dialog>
 <dialog id="planDialog" aria-labelledby="planTitle"></dialog>
 <dialog id="planImage" aria-label="Enlarged listing image"></dialog>
 <dialog id="locationDialog" aria-labelledby="mapHeading">

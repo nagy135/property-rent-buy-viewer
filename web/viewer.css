@@ -436,3 +436,14 @@ html:has(#viewer[open]) {
     zoom: 0.82;
   }
 }
+@media (orientation: portrait) and (max-height: 600px) {
+  #viewer .placeWorth {
+    margin: 2px 0;
+  }
+  #viewer .desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}

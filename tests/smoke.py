@@ -9,6 +9,51 @@ from playwright.sync_api import sync_playwright
 root = Path(__file__).resolve().parents[1]
 
 
+def check_share(page, slug, data, live):
+    # Intercept native sharing and copying so tests never open a system sheet
+    # or overwrite the user's clipboard.
+    base = page.url if live else "https://gallery.invalid/" + slug
+    if not live:
+        page.route("https://**", lambda route: route.abort())
+        page.route(
+            base + "*",
+            lambda route: route.fulfill(
+                path=root / "dist" / (slug + ".html"), content_type="text/html"
+            ),
+        )
+    offer = next(
+        (o for o in data["offers"] if o["group"] != "new"), data["offers"][-1]
+    )
+    group = offer["group"]
+    prefix = f"group={group}&" if group != "new" else ""
+    expected = f"{base}?{prefix}home={offer['id']}"
+    page.goto(expected + "&order=low#cards", wait_until="domcontentloaded")
+    page.evaluate("""() => {
+        Object.defineProperty(navigator, 'share', {writable: true,
+            value: async payload => { window.shared = payload }});
+        Object.defineProperty(navigator, 'clipboard', {
+            value: {writeText: async text => { window.copied = text }}});
+    }""")
+    share = page.locator('#modal [data-action="share"]')
+    share.tap()
+    assert page.evaluate("window.shared.url") == expected
+    page.evaluate("""() => {
+        navigator.share = async () => { throw new DOMException('', 'AbortError') };
+    }""")
+    share.tap()
+    assert page.evaluate("window.copied") is None
+    page.evaluate("navigator.share = undefined")
+    share.tap()
+    assert page.evaluate("window.copied") == expected
+    assert share.inner_text() == "Link copied"
+    page.evaluate("() => { navigator.clipboard.writeText = undefined }")
+    share.tap()
+    assert page.locator("#manual[open] textarea").input_value() == expected
+    page.goto(page.evaluate("window.shared.url"), wait_until="domcontentloaded")
+    assert page.locator("#modal[open] #modalTitle").inner_text() == offer["title"]
+    assert page.locator("#modal .gallery").get_attribute("data-home") == offer["id"]
+
+
 def check(browser, slug, live):
     data = json.loads((root / "data" / slug / "listings.json").read_text())
     url = (root / "dist" / (slug + ".html")).as_uri()
@@ -16,22 +61,37 @@ def check(browser, slug, live):
         url = (
             json.loads((root / "data" / "host.json").read_text())["origin"] + "/" + slug
         )
-    page = browser.new_page(viewport={"width": 1366, "height": 920})
-    page.set_default_timeout(10000)
     errors = []
-    page.on("pageerror", lambda e: errors.append(str(e)))
-    page.route(data["map"]["tileUrl"].split("{")[0] + "**", lambda route: route.abort())
-    page.goto(url, wait_until="domcontentloaded")
+
+    def open_gallery(width, height, **options):
+        page = browser.new_page(viewport={"width": width, "height": height}, **options)
+        page.set_default_timeout(10000)
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        tiles = data["map"]["tileUrl"].split("{")[0]
+        page.route(tiles + "**", lambda route: route.abort())
+        page.goto(url, wait_until="domcontentloaded")
+        return page
+
+    page = open_gallery(1366, 920)
     assert json.loads(page.locator("#data").text_content()) == data
     cards = page.locator("#cards article")
     buying = data["viewer"]["mode"] == "buy"
     offers = [o for o in data["offers"] if buying or o["group"] == "new"]
     assert cards.count() == len(offers) and not errors, errors
     assert page.locator("#overview.leaflet-container").count()
+    rated = "worthMethod" in data
+    assert page.locator('#order option[value="worth"]').count() == int(rated)
+    if rated:
+        page.select_option("#order", "worth")
+        assert cards.evaluate_all("(cards)=>cards.map(el=>el.dataset.home)") == [
+            o["id"] for o in sorted(offers, key=lambda o: -o["worth"]["score"])
+        ]
+        page.select_option("#order", "best")
     for group in [*data["groups"], "latest", "new"]:
         button = page.locator(f'#collections [data-group="{group}"]')
         button.click()
         assert cards.count() == int(button.locator("b").text_content())
+        assert cards.locator(".worth").count() == (cards.count() if rated else 0)
     limit = data["budget"] if buying else data["preferredBelow"]
     page.select_option("#budget", str(limit))
 
@@ -48,12 +108,38 @@ def check(browser, slug, live):
     page.select_option("#budget", "")
     if offers:
         first = cards.first
+
+        def check_worth(parent, touch=False):
+            if not rated:
+                return
+            button = parent.locator(".worth")
+            worth = offers[0]["worth"]
+            if touch:
+                button.tap()
+            else:
+                button.hover()
+                assert button.locator(".worthTip").inner_text() == worth["reason"]
+                assert button.locator(".worthTip").is_visible()
+                button.click()
+            dialog = page.locator("#worthDialog[open]")
+            assert dialog.locator("h2").inner_text() == f"Worth {worth['score']:.1f}/10"
+            assert dialog.locator("#worthReason").inner_text() == worth["reason"]
+            assert dialog.evaluate("el => el.scrollWidth <= el.clientWidth")
+            if touch:
+                dialog.locator("button").tap()
+            else:
+                page.keyboard.press("Escape")
+                assert button.evaluate("el => el === document.activeElement")
+            assert not dialog.count()
+
+        check_worth(first)
         if offers[0]["photos"]:
             first.scroll_into_view_if_needed()
             page.wait_for_function(
                 "document.querySelector('#cards .view img')?.naturalWidth>0"
             )
         first.locator(".foot button").click()
+        check_worth(page.locator("#modal"))
         cost = page.locator("#modal .cost").inner_text()
         assert ("Kaufpreis" if buying else "Kaltmiete") in cost
         page.keyboard.press("Escape")
@@ -66,6 +152,7 @@ def check(browser, slug, live):
             page.keyboard.press("Escape")
         page.click("#fullScreen")
         page.wait_for_selector("#viewer[open] article")
+        check_worth(page.locator("#viewer"))
         if len(offers) > 1:
             page.keyboard.press("ArrowDown")
             assert (
@@ -80,9 +167,14 @@ def check(browser, slug, live):
             cards.count() == 1 and first.get_attribute("data-home") == offers[0]["id"]
         )
         assert offers[0]["url"] in page.evaluate("favouriteRequest()")
+        if rated:
+            assert offers[0]["worth"]["reason"] in page.evaluate("favouriteRequest()")
         page.click("#saved")
-    page.set_viewport_size({"width": 390, "height": 844})
-    page.emulate_media(color_scheme="dark")
+    page.close()
+    page = open_gallery(390, 844, is_mobile=True, has_touch=True, color_scheme="dark")
+    if offers:
+        check_worth(page.locator("#cards article").first, touch=True)
+        check_share(page, slug, data, live)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not errors, errors
     page.close()

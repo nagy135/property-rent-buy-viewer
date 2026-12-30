@@ -31,10 +31,17 @@ Choose a lowercase slug that starts with a letter and contains only letters, dig
 | `route`, `towns`, `mainTowns`, `busTowns`, `corridorTowns` | Display order, selectable municipalities and geographic scope. The first route town anchors the local purchase filter. |
 | `townPopulations`, `map`, `stations` | Sourced municipality figures, tile provider with attribution, reference cities and optional station coordinates. |
 | `groups`, `offers` | Tab labels and listings in best-match order. Keep listing IDs stable across refreshes. Use `new` as the primary group. |
+| `worthMethod`, `offers[].worth` | Optional snapshot-wide value ratings. Supply a public explanation of the method and give every offer a numeric `score` from 0 to 10 with at most one decimal place and a short, specific `reason`. Omit both fields for unrated galleries. |
 | Rental settings | Set `preferredBelow` and `limitBelow`. Offers use `warm`, `cold`, `extra` and `deposit`. For unknown charges, use the check group, null warm rent, `listedPrice` and `costCheck` set to `charges`. |
 | Purchase settings | Set `budget`. Offers use `price`, `extra`, `occupied`, `hausgeld` and `commission`. Optional tabs are `budget`, `local`, `vacant` and `tenanted`. |
 
 Use numeric euro amounts. Give a mandatory extra an `extraLabel`. Link each listing to its HTTPS source. Record exceptions in `review.issues` with evidence. Locations carry address, street, district or town precision. Optional layouts use 12-column grids and one-based photo numbers. See [build.py](build.py) for validation.
+
+### Worth
+
+Worth compares asking prices and terms within the same market. A 0 means definitely not worth it, 5 means fair value and 10 means an unmistakable steal. Keep budget exceptions and uncertain charges visible regardless of score. Hover over the score for a preview or select it to read the explanation. The Highest worth sort applies to the current results and keeps best-match order for ties.
+
+For a rated refresh, have ten independent reviewers assess the same snapshot with those anchors. Check that each returned exactly one integer score and explanation per listing ID. Give each rating equal weight and store the mean and a concise summary of the trade-offs, for example `"worth": {"score": 6.7, "reason": "The rent includes parking but heating costs extra."}`. Check the summary against the listing. Update the method and reassess when prices, terms or comparison listings change. Keep individual reviews and working files private.
 
 ## Build and check
 

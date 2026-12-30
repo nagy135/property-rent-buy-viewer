@@ -71,7 +71,18 @@ def validate(data):
         "Start a new badge batch by setting roundStartVersion to this release"
     )
     assert all(0 < v <= latest for v in data.get("newsVersions", [latest]))
+    rated = "worthMethod" in data
+    if rated:
+        assert isinstance(data["worthMethod"], str) and data["worthMethod"].strip()
     for o in data["offers"]:
+        assert ("worth" in o) == rated, f"Incomplete Worth ratings for {o['id']}"
+        if rated:
+            worth = o["worth"]
+            assert isinstance(worth, dict) and worth.keys() == {"score", "reason"}
+            score = worth["score"]
+            assert type(score) in (int, float) and 0 <= score <= 10
+            assert round(score, 1) == score
+            assert isinstance(worth["reason"], str) and worth["reason"].strip()
         if o["group"] != "archive":
             assert (
                 o["town"] in data["corridorTowns"]
