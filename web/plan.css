@@ -1,0 +1,529 @@
+.spec .kitchenRow {
+  flex-basis: auto;
+  margin: 0;
+}
+.planButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  border: 1px solid #c9d8d0;
+  background: white;
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+.planButton:hover,
+.planButton:focus-visible {
+  background: var(--pale);
+  border-color: var(--green);
+}
+.planButton b {
+  border-left: 1px solid #d5dfd9;
+  padding-left: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #52655e;
+}
+.planRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-top: 4px;
+}
+#planDialog {
+  width: min(980px, 95vw);
+  max-height: 94dvh;
+  color: var(--ink);
+}
+.planHead {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 16px 24px;
+}
+.planHead h2 {
+  font-size: clamp(20px, 2.4vw, 27px);
+  line-height: 1.15;
+}
+.planHead p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+.planBody {
+  display: grid;
+  grid-template-columns: 58% 42%;
+}
+.planBoard {
+  background-color: #f6f7f1;
+  background-image: radial-gradient(#d2dbd2 0.75px, transparent 0.8px);
+  background-size: 14px 14px;
+  padding: 18px 22px;
+  min-width: 0;
+}
+.planTools,
+.planTools strong,
+.drawingKey,
+.drawingKey span,
+.originalDrawing span,
+.roomTitle,
+.roomShots,
+.scoreLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.planTools {
+  justify-content: center;
+  min-height: 34px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+.planTools button {
+  border: 1px solid #c6d6c9;
+  background: white;
+  border-radius: 9px;
+  padding: 7px 12px;
+  font-weight: 600;
+}
+.planTools button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+.drawing {
+  width: 100%;
+  height: auto;
+  max-height: 43dvh;
+  display: block;
+  margin: auto;
+  overflow: visible;
+}
+.planLevel + .planLevel {
+  margin-top: 12px;
+}
+.planLevel:has(b) .drawing {
+  max-height: 24dvh;
+}
+.planLevel > b {
+  text-align: center;
+  display: block;
+  font-size: 12px;
+  margin: 0 auto 4px;
+  color: var(--muted);
+}
+.drawing [data-room] {
+  cursor: pointer;
+  outline: none;
+}
+.drawing text {
+  font-family: inherit;
+  font-weight: 600;
+  fill: #1e443b;
+}
+.drawing [data-room]:hover .space {
+  filter: brightness(0.93);
+}
+.drawing [data-room]:focus-visible .space,
+.drawing [aria-pressed="true"] .space {
+  fill: #276652;
+}
+.drawing [data-room]:focus-visible text,
+.drawing [aria-pressed="true"] text {
+  fill: white;
+}
+.drawingKey {
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: 18px;
+  margin: 14px 0 7px;
+  font-size: 12px;
+}
+.drawingKey i {
+  width: 16px;
+  height: 13px;
+  background: repeating-linear-gradient(135deg, #9aa9a2 0 1px, white 1px 5px);
+  border: 1px solid #82918a;
+}
+.drawingKey span + span i {
+  background: linear-gradient(
+    transparent 46%,
+    #38534a 46% 58%,
+    transparent 58%
+  );
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+}
+.drawingKey span + span i:before {
+  content: "";
+  background: white;
+  width: 10px;
+  height: 9px;
+  border-inline: 2px solid #38534a;
+}
+.planNote {
+  font-size: 12px;
+  color: #52665e;
+  text-align: center;
+  max-width: 52ch;
+  margin: auto;
+}
+#roomPhotos {
+  border-top: 1px solid #d5ded7;
+  padding-top: 10px;
+  margin-top: 14px;
+}
+.roomTitle {
+  justify-content: space-between;
+  font-size: 14px;
+}
+.roomTitle small,
+.noShot {
+  color: var(--muted);
+  font-size: 12px;
+}
+.roomShots {
+  gap: 7px;
+  overflow: auto;
+  padding: 6px 0;
+}
+.roomShots button {
+  position: relative;
+  flex: 0 0 auto;
+  cursor: zoom-in;
+}
+.roomShots img {
+  display: block;
+  width: 93px;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.roomShots b {
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  background: #102e27cc;
+  color: white;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+.noShot {
+  padding: 10px 0;
+}
+.planAnalysis {
+  padding: 26px 26px 20px;
+  font-size: 14px;
+  color: #42594f;
+}
+.planKicker {
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--green);
+}
+.scoreLine {
+  margin: 8px 0;
+  font-weight: 550;
+  gap: 12px;
+}
+.scoreLine strong {
+  font: normal 42px/1 var(--serif);
+  color: var(--ink);
+}
+.planMeter {
+  height: 6px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #e6ebe7;
+}
+.planMeter i {
+  display: block;
+  background: var(--green);
+  height: 100%;
+  border-radius: 6px;
+}
+.planStats {
+  margin: 10px 0 18px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.planAnalysis h3 {
+  font-size: 21px;
+  margin: 19px 0 7px;
+  color: var(--ink);
+}
+.planAnalysis details {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 13px;
+  margin: 18px 0 0;
+}
+.planAnalysis summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.planAnalysis details p {
+  margin-top: 6px;
+}
+.originalDrawing {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+.originalDrawing img {
+  display: block;
+  max-height: 56dvh;
+  object-fit: contain;
+  background: white;
+  width: 100%;
+  border-radius: 10px;
+}
+.originalDrawing span {
+  justify-content: center;
+  font-size: 13px;
+  margin-top: 8px;
+}
+#planImage {
+  width: 95vw;
+  max-width: 95vw;
+  height: 90dvh;
+  max-height: 94dvh;
+  background: #15332d;
+  overflow: hidden;
+}
+#planImage .mapClose {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 2;
+}
+#planImage .arr {
+  width: 44px;
+  height: 44px;
+  box-shadow: 0 2px 8px #0003;
+}
+#planImage .arr svg {
+  width: 22px;
+  height: 22px;
+}
+#planImage .count {
+  bottom: 12px;
+  left: 12px;
+  right: auto;
+  max-width: calc(100% - 24px);
+  color: white;
+  background: #102621da;
+  font-size: 13px;
+  padding: 6px 10px;
+}
+.photoFrame,
+.photoScroll {
+  position: absolute;
+  inset: 0;
+}
+.photoScroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.cameraPlan {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: clamp(124px, min(18vw, 26dvh), 210px);
+  background: #fafbf5;
+  border-radius: 12px;
+  box-shadow: 0 3px 14px #0003;
+  text-align: center;
+  padding: 4px 4px 7px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.cameraPlan {
+  color: var(--ink);
+  z-index: 2;
+  pointer-events: none;
+}
+.cameraSketch svg {
+  display: block;
+  width: 100%;
+  max-height: 29dvh;
+  pointer-events: auto;
+}
+.cameraToggle {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #184738;
+  color: white;
+  border: 2px solid white;
+  box-shadow: 0 1px 5px #0004;
+  pointer-events: auto;
+}
+.cameraToggle:hover {
+  background: #267258;
+}
+.cameraToggle .ico {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.2;
+}
+.cameraToggle[aria-expanded="true"] svg:last-child,
+.cameraToggle[aria-expanded="false"] svg:first-child,
+.cameraToggle[aria-expanded="false"] + .cameraSketch {
+  display: none;
+}
+.cameraPlan:has([aria-expanded="false"]) {
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  padding: 0;
+  bottom: 6px;
+  right: 6px;
+}
+.cameraToggle[aria-expanded="false"] {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.gallery {
+  container-type: size;
+}
+.gallery .count,
+#viewer .gallery .count {
+  right: auto;
+  left: 10px;
+}
+.gallery .cameraPlan:not(:has([aria-expanded="false"])) {
+  width: clamp(72px, min(27cqw, 39cqh), 190px);
+  padding: 3px;
+  border-radius: 9px;
+  bottom: 8px;
+  right: 8px;
+}
+.gallery .cameraSketch svg {
+  max-height: calc(50cqh - 48px);
+}
+.gallery .cameraSketch span {
+  display: none;
+}
+@container (height >= 390px) and (width >= 520px) {
+  .gallery .cameraSketch span {
+    display: block;
+    padding: 0 2px 4px;
+    font-size: 11px;
+  }
+  .gallery .cameraSketch svg {
+    max-height: calc(50cqh - 82px);
+  }
+}
+@container (height < 210px) {
+  .gallery .cameraPlan:not(:has([aria-expanded="false"])) {
+    bottom: 4px;
+    right: 5px;
+    width: 70px;
+    padding: 1px;
+  }
+  .gallery .cameraSketch svg {
+    max-height: max(42px, calc(50cqh - 34px));
+  }
+  .gallery .cameraToggle[aria-expanded="true"] {
+    width: 24px;
+    height: 24px;
+  }
+}
+.cameraPlan span {
+  display: block;
+}
+.cameraPlan b:after {
+  content: " · ";
+}
+@media (max-width: 740px), (max-height: 560px) {
+  .cameraPlan {
+    font-size: 11px;
+    width: 124px;
+  }
+  .cameraPlan b {
+    display: block;
+  }
+  .cameraPlan b:after {
+    content: none;
+  }
+  #planImage .count {
+    font-size: 11px;
+    padding: 5px 7px;
+    max-width: calc(95vw - 156px);
+  }
+}
+.fullPhoto,
+.fullPhoto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+.fullPhoto.magnify {
+  width: 200%;
+  height: 200%;
+}
+.fullPhoto.magnify img {
+  height: 100%;
+  cursor: zoom-out;
+}
+@media (max-width: 740px) {
+  .planBody {
+    display: flex;
+    flex-direction: column;
+  }
+  .planBoard,
+  .planAnalysis,
+  .planHead {
+    padding: 15px;
+  }
+  .planBoard {
+    padding-inline: 10px;
+  }
+  .drawingKey {
+    font-size: 11px;
+    gap: 8px;
+  }
+  .planTools button {
+    padding: 6px 9px;
+  }
+  .planStats {
+    margin-bottom: 8px;
+  }
+  .planAnalysis h3 {
+    margin-top: 14px;
+  }
+  .roomShots img {
+    width: 77px;
+    height: 58px;
+  }
+  .drawing {
+    max-height: none;
+  }
+  .planLevel:has(b) .drawing {
+    max-height: none;
+  }
+}

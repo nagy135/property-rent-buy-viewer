@@ -1,0 +1,24 @@
+.money .cold {
+  font-weight: 650;
+  font-size: 13px;
+}
+.money .over {
+  color: #ae3a24;
+}
+.money .within {
+  color: var(--green);
+}
+.cost .fee b {
+  max-width: 60%;
+  text-align: right;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (prefers-color-scheme: dark) {
+  .money .over {
+    color: #ffb19b;
+  }
+  .money .within {
+    color: #a7dfbd;
+  }
+}

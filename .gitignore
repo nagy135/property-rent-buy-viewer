@@ -1,0 +1,27 @@
+# Only version source. Deployment inputs, outputs, credentials and captures stay local.
+/*
+!/.gitignore
+!/README.md
+!/AGENTS.md
+!/requirements.txt
+!/build.py
+!/publish.py
+!/restore.py
+!/tests/
+/tests/*
+!/tests/*.py
+!/web/
+/web/*
+!/web/*.js
+!/web/*.css
+!/web/template.html
+!/web/mode/
+/web/mode/*
+!/web/mode/*.js
+!/web/mode/*.css
+!/web/mode/*.html
+!/web/vendor/
+/web/vendor/*
+!/web/vendor/LICENSE
+!/web/vendor/leaflet.js
+!/web/vendor/leaflet.css

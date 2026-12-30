@@ -1,0 +1,438 @@
+#fullScreen {
+  font-size: 13px;
+  min-height: 42px;
+  padding: 8px 13px;
+  margin-left: -10px;
+}
+#fullScreen:disabled,
+#viewer button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.settings {
+  flex-wrap: wrap;
+}
+@media (max-width: 820px) {
+  .list-tools {
+    gap: 10px;
+  }
+  #fullScreen {
+    margin: 0;
+  }
+}
+@media (max-width: 660px) {
+  .list-tools {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .settings .line {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+  #fullScreen {
+    min-height: 38px;
+  }
+}
+html:has(#viewer[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+#viewer {
+  --edge: clamp(12px, 1.8vmin, 26px);
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0 var(--edge);
+  width: 100%;
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  background: var(--cream);
+  border-radius: 0;
+  overflow: hidden;
+  touch-action: pinch-zoom;
+}
+#viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+}
+#viewer::backdrop {
+  background: var(--cream);
+  backdrop-filter: none;
+}
+#viewerStage,
+.viewerBar {
+  width: min(100%, 1840px);
+  min-width: 0;
+}
+.viewerBar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: var(--edge) 0;
+}
+#exitViewer {
+  justify-self: start;
+  min-height: 40px;
+  font-size: 14px;
+  padding: 8px 14px;
+}
+.viewerNav,
+#viewerHelp,
+#viewerHelp span,
+.viewerNav button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.viewerNav {
+  gap: 14px;
+  font-weight: 600;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.viewerNav button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #ccd8ce;
+  border-radius: 50%;
+  background: white;
+}
+.viewerNav button:enabled:hover {
+  background: var(--pale);
+}
+#prevOffer svg {
+  transform: rotate(180deg);
+}
+#offerPosition {
+  min-width: 140px;
+  text-align: center;
+}
+#viewerActions {
+  justify-self: end;
+}
+#viewer #copyDock {
+  position: relative;
+  inset: auto;
+}
+#viewer #copyFav {
+  font-size: 13px;
+  min-height: 40px;
+  border-radius: 10px;
+  padding: 8px 13px;
+  box-shadow: none;
+  gap: 7px;
+}
+#viewer :is(#copyStatus, #storageWarning) {
+  position: fixed;
+  top: 66px;
+  right: var(--edge);
+}
+#viewerStage {
+  height: 100%;
+  min-height: 0;
+}
+#viewer .card {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(400px, 35vw, 565px);
+  grid-template-rows: 100%;
+  border-radius: 18px;
+}
+#viewer .gallery {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  min-width: 0;
+  aspect-ratio: auto;
+  background: #172820;
+}
+#viewer .save {
+  left: auto;
+  right: 16px;
+  top: 16px;
+}
+#viewer .arr,
+#viewer .save {
+  width: 44px;
+  height: 44px;
+  box-shadow: 0 2px 8px #0002;
+}
+#viewer .arr svg,
+#viewer .save svg {
+  width: 21px;
+  height: 21px;
+}
+#viewer .pill {
+  left: 16px;
+  top: 16px;
+}
+#viewer .count {
+  font-size: 13px;
+  padding: 6px 11px;
+  bottom: 16px;
+  right: 16px;
+}
+#viewer .content {
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(22px, 2.4vw, 48px);
+}
+#viewer .money strong {
+  font-size: clamp(30px, 2.4vw, 42px);
+}
+#viewer .loc {
+  font-size: 15px;
+  margin-top: clamp(16px, 2.6vh, 30px);
+  margin-bottom: 8px;
+}
+#viewer h3 {
+  font-size: clamp(26px, 2.1vw, 38px);
+  line-height: 1.13;
+}
+#viewer .spec {
+  font-size: 14px;
+  row-gap: 12px;
+  margin: 20px 0;
+}
+#viewer .desc {
+  font-size: clamp(15px, 1.15vw, 18px);
+}
+#viewer .move {
+  margin-top: clamp(8px, 2vh, 28px);
+}
+#viewer .foot {
+  padding-top: 18px;
+}
+#viewer .link {
+  min-height: 32px;
+  font-size: 14px;
+}
+#viewerHelp {
+  gap: 26px;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 13px 0;
+}
+#viewerHelp span {
+  gap: 5px;
+}
+#viewerHelp kbd {
+  font: 500 13px system-ui;
+  min-width: 23px;
+  border: 1px solid #cdd7cf;
+  background: white;
+  color: var(--ink);
+  border-radius: 5px;
+  text-align: center;
+  padding: 1px 5px;
+}
+@media (max-height: 695px), (max-width: 900px) {
+  #viewer {
+    --edge: 10px;
+    padding-bottom: var(--edge);
+  }
+  #viewerHelp {
+    display: none;
+  }
+  #viewer .content {
+    padding: 18px;
+  }
+  #viewer .loc {
+    margin: 10px 0 4px;
+    font-size: 13px;
+  }
+  #viewer .spec {
+    margin: 13px 0;
+    row-gap: 6px;
+    font-size: 13px;
+  }
+  #viewer .desc {
+    font-size: 14px;
+    line-height: 1.4;
+    margin-bottom: 9px;
+  }
+  #viewer .move {
+    margin: 4px 0 9px;
+  }
+  #viewer .notice {
+    margin-bottom: 6px;
+  }
+  #viewer .foot {
+    padding-top: 9px;
+  }
+  #viewer .link {
+    font-size: 13px;
+  }
+  #viewer .card {
+    grid-template-columns: minmax(0, 1fr) clamp(340px, 42vw, 500px);
+  }
+}
+@media (max-width: 760px), (max-height: 510px) {
+  #viewer {
+    --edge: 7px;
+  }
+  #viewer #copyFav {
+    font-size: 0;
+    gap: 4px;
+    padding: 6px 9px;
+  }
+  #exitViewer {
+    padding: 6px 10px;
+  }
+  #exitViewer span,
+  #offerPosition span {
+    display: none;
+  }
+  #offerPosition {
+    min-width: 58px;
+  }
+  .viewerNav {
+    gap: 6px;
+    font-size: 14px;
+  }
+  #viewer .save,
+  #viewer .arr {
+    width: 37px;
+    height: 37px;
+  }
+  #viewer .save {
+    top: 9px;
+    right: 9px;
+  }
+  #viewer .pill {
+    top: 9px;
+    left: 9px;
+    font-size: 11px;
+  }
+  #viewer .count {
+    bottom: 9px;
+    right: 9px;
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+}
+@media (max-width: 1100px) and (orientation: portrait),
+  (max-width: 590px) and (min-height: 460px) {
+  #viewer .card {
+    grid-template-columns: 100%;
+    grid-template-rows: minmax(0, 1fr) auto;
+    border-radius: 13px;
+  }
+  #viewer .content {
+    padding: 14px 16px;
+  }
+  #viewer h3 {
+    font-size: 23px;
+  }
+  #viewer .money strong {
+    font-size: 27px;
+  }
+}
+@media (max-height: 550px), (max-width: 500px) and (max-height: 740px) {
+  #viewer .content {
+    padding: 10px 12px;
+  }
+  #viewer .money strong {
+    font-size: 23px;
+  }
+  #viewer h3 {
+    font-size: 20px;
+  }
+  #viewer .loc {
+    margin: 4px 0 3px;
+    min-height: 19px;
+    font-size: 12px;
+  }
+  #viewer .spec {
+    margin: 8px 0;
+    row-gap: 5px;
+    font-size: 12px;
+  }
+  #viewer .spec span {
+    padding-right: 6px;
+  }
+  #viewer .spec span + span {
+    padding-left: 6px;
+  }
+  #viewer .planRow {
+    margin-top: 1px;
+    gap: 4px;
+  }
+  #viewer .planButton,
+  #viewer .kitchen {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+  #viewer .desc,
+  #viewer .notice,
+  #viewer .move {
+    font-size: 12px;
+    line-height: 1.35;
+    margin: 0 0 6px;
+  }
+  #viewer .foot {
+    padding-top: 4px;
+  }
+  #viewer .link {
+    min-height: 26px;
+    font-size: 12px;
+  }
+}
+@media (orientation: landscape) and (max-height: 450px) {
+  #viewer {
+    --edge: 4px;
+  }
+  #viewer .card {
+    grid-template-columns: minmax(0, 1fr) clamp(315px, 52vw, 490px);
+    border-radius: 10px;
+  }
+  #viewer .content {
+    padding: 6px 10px;
+  }
+  #viewer .move,
+  #viewer .notice,
+  #viewer .desc {
+    margin-bottom: 4px;
+  }
+  #viewer .spec {
+    margin: 5px 0;
+  }
+  #viewer .planButton {
+    min-height: 26px;
+  }
+  #viewer .foot {
+    padding-top: 2px;
+  }
+  #viewer .loc {
+    margin: 2px 0;
+  }
+}
+@media (orientation: landscape) and (max-height: 370px) {
+  #viewer .content {
+    zoom: 0.9;
+  }
+  #viewer .planRow {
+    gap: 3px;
+  }
+  #viewer h3 {
+    font-size: 18px;
+  }
+}
+@media (orientation: landscape) and (max-height: 395px) {
+  #viewer .content {
+    zoom: 0.9;
+  }
+  #viewer .desc {
+    line-height: 1.24;
+  }
+}
+@media (orientation: landscape) and (max-height: 345px) {
+  #viewer .content {
+    zoom: 0.82;
+  }
+}

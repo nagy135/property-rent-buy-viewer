@@ -1,0 +1,18 @@
+# Maintaining the property viewer
+
+This public repository is the shared source for rental and purchase galleries. Keep all real data, original URLs, images, research, exports, credentials, generated pages and backups out of Git. The only deployment identifiers needed here are URL endings.
+
+| Public path | Mode | Local input |
+| --- | --- | --- |
+| `/kinzigtal-rentals` | rent | `data/kinzigtal-rentals/listings.json` |
+| `/kinzigtal-buy` | buy | `data/kinzigtal-buy/listings.json` |
+
+## Working with a deployment
+
+1. Read the **html-share** skill for the SSH destination, upload directory and origin. Use those values in ignored `data/host.json` as described in README.md. Never print credentials or commit host details.
+2. On a clean checkout, run `python restore.py SLUG` for the deployment you need. Preserve existing local edits. When creating a new deployment, choose a fresh slug and unique `viewer.storage`. Never reuse a previous deployment's hash file.
+3. Edit the local JSON and photos. Preserve IDs and storage prefixes so existing links, favourites and column preferences keep working. Keep the two markets separate. Put shared behaviour in `web/`, mode-specific pricing and labels in `web/mode/` and local names and policies in the snapshot.
+4. For a listing refresh, verify sources, availability, charges, occupancy and location precision. Update `checked`, reviews and version fields together. Keep the official population, municipality code, reference date and source URL current for every town. Mark budget and size exceptions explicitly. Never invent camera positions, addresses or floor plans. A code migration alone leaves the listing date unchanged.
+5. Run `python -m unittest discover -s tests`, then `python build.py SLUG` and `python tests/smoke.py SLUG`. For shared changes check both modes. Keep published JSON free of private notes. Every field can be downloaded by a visitor.
+6. When asked to deploy, use `python publish.py SLUG` for the html-share upload. It stages `SLUG.html` after verifying `SLUG-images/`. Only publish the requested deployments. Preserve existing paths, avoid deleting old photos and never bypass a remote hash mismatch. Check the extensionless URL with curl for HTTP 200 and HTML content, then run `python tests/smoke.py --live SLUG`.
+7. Before committing, inspect `git diff --cached --name-only` and the staged content. Never force-add ignored inputs or build outputs. Back up unpublished work privately.

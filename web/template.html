@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-slug="/*SLUG*/">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fffefa">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14231f">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>/*TITLE*/</title>
+<style>/*STYLES*/</style>
+</head>
+<body>
+<header><div class="wrap row">
+<div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 19 17 6l14 13v13H3Z"/><path d="M20 9l5-4 12 12v15H25M11 32V21h9v11"/><circle cx="17" cy="15" r="2" fill="#b76642" stroke="none"/></svg>/*BRAND*/</div>
+<div class="actions"><span id="date" class="mini"></span><button class="btn" id="saved" aria-pressed="false"></button></div>
+</div></header>
+<section class="hero"><div class="wrap">
+<svg class="land" aria-hidden="true" viewBox="0 0 700 215" preserveAspectRatio="xMaxYMax slice">
+<defs>
+<g id="tree"><path fill="var(--pine, #698675)" d="M0 0l-2-42-9 24h5l-8 12H0"/><path fill="var(--needles, #3f695b)" d="M0 0l-2-42 10 24H4l8 12H0"/></g>
+<g id="home"><path fill="var(--plaster, #f3e7cc)" d="M0 0v-22l13-16 13 16V0"/><path fill="var(--shaded, #d2c5a6)" d="M26 0v-22h32V0"/><path fill="var(--roof, #af6044)" d="M13-38h34l13 17H25z"/><path stroke="#794936" stroke-width="2" fill="none" d="m-2-20 15-19 14 19"/><path stroke="var(--windows, #52685b)" stroke-width="4" d="M6-17v6m13-6v6m13-6v6m8-6v6m8-6v6M13-26v5m0 12v9"/><path stroke="#885c43" fill="none" d="M1-9h24M1-20h24M1-20 12-9l13-11"/></g>
+<g id="tower"><path fill="var(--tower, #f4e3bf)" d="M0 0v-54h18V0"/><path fill="var(--stone, #c6b598)" d="M18 0v-54h10V0"/><path fill="#355748" d="M-3-52 13-107l18 55-13-7-9 7z"/><path fill="#567768" d="M-3-52 13-107 9-52z"/><path stroke="#80543c" d="M13-100v-17m-4 4h8"/><circle cx="9" cy="-40" r="5" fill="#485d50"/><path fill="none" stroke="#f7dbab" d="M9-44v4l3 2"/><path stroke="#61675a" stroke-width="3" d="M6-30v11m6-11v11m10-26v12"/></g>
+</defs>
+<circle fill="var(--sun, #efb482)" cx="494" cy="90" r="45"/>
+<g fill="none" stroke="#6b8673" stroke-width="1.5" stroke-linecap="round"><path d="M380 48q6-1 9 4 2-6 10-7m-2 17q5-1 8 3 2-5 8-5m-53 6q4 0 7 3 3-4 7-5"/></g>
+<path fill="var(--ridge, #d8e2d4)" d="M0 170Q110 140 186 147T354 106Q405 88 471 124T700 74V220H0"/>
+<path fill="var(--hills, #b5cab8)" d="M0 164Q68 120 160 148T360 150Q560 125 620 88T720 84V220H0"/>
+<path fill="var(--wood, #94b29a)" d="M0 174Q100 149 190 153T412 183Q500 120 587 132T700 111V220H0"/>
+<path fill="var(--meadow, #759b83)" d="M0 189Q108 150 280 186T495 179T700 135V221H0"/>
+<g id="village"></g>
+<path fill="var(--field, #517964)" d="M0 214Q122 172 267 198T435 194Q530 170 615 187L720 156V220H0"/>
+<path fill="var(--foreground, #335b4d)" d="M234 218Q310 206 392 213Q484 185 528 197T699 183V221Z"/>
+</svg>
+<div class="kicker">/*KICKER*/</div>
+<h1 id="route"></h1><p id="subtitle"></p><div id="summaryLine"></div>
+</div></section>
+<div class="bar"><div id="filters" class="wrap filters"></div></div>
+<main class="wrap">
+<div class="collections">
+ <div role="group" id="collections" aria-label="Listing groups"></div>
+ <p id="collectionNote" aria-live="polite"></p>
+</div>
+<section id="mapBlock" aria-label="Map of filtered apartments">
+ <div id="overview" class="mapCanvas" aria-label="Apartment locations"></div>
+ <button class="btn" id="expandMap" aria-controls="overview" aria-expanded="false"></button>
+ <button class="btn" id="fitMap" aria-label="Fit all filtered apartments" title="Fit all filtered apartments"></button>
+</section>
+<p id="railNotice" hidden></p>
+<div class="row settings">
+ <div class="line"><h2 aria-live="polite" id="results"></h2><button class="reset" id="reset" hidden>Clear filters</button></div>
+ <div class="list-tools">
+  <div id="sort"></div>
+  <div class="column-picker" id="columns" role="group" aria-label="Listings per row" hidden>
+   <span>Columns</span>
+   <div class="column-buttons">
+    <button data-count="1" aria-label="1 column" title="1 column" aria-controls="cards"><svg viewBox="0 0 18 16" aria-hidden="true"><rect x="1" y="1" width="16" height="14" rx="2"/></svg>1</button>
+    <button data-count="2" aria-label="2 columns" title="2 columns" aria-controls="cards"><svg viewBox="0 0 18 16" aria-hidden="true"><rect x="1" y="1" width="7" height="14" rx="1.5"/><rect x="10" y="1" width="7" height="14" rx="1.5"/></svg>2</button>
+    <button data-count="3" aria-label="3 columns" title="3 columns" aria-controls="cards"><svg viewBox="0 0 18 16" aria-hidden="true"><rect x="1" y="1" width="4" height="14" rx="1"/><rect x="7" y="1" width="4" height="14" rx="1"/><rect x="13" y="1" width="4" height="14" rx="1"/></svg>3</button>
+   </div>
+  </div>
+  <button class="btn" id="fullScreen" aria-haspopup="dialog" aria-controls="viewer">Full screen</button>
+ </div>
+</div>
+<p id="favTip" hidden>Favourites are saved in this browser across listing updates. Copy your favourites and paste them into the chat to search for at least /*MINIMUM*/ similar homes. The button includes all favourites in the current list, even those hidden by filters.</p><section class="grid" id="cards"></section>
+<details class="help"><summary>How to read these listings</summary>
+<p>Red notes show the trade-offs for each home. “/*BREACH*/” marks a broken requirement. “Unconfirmed” means a requirement still needs verification. “Check” flags a cost, restriction or uncertainty worth checking. “Trade-off” marks a preference such as three rooms or 70 m². Select a note to see the reasons. A smaller three-room home is allowed. Two and two-and-a-half room homes under /*SMALL_LIMIT*/ m² are flagged.</p>
+<p>Some pictures are visualisations. A floor plan percentage is a judgement about the layout. Choose Original plan where available to compare the advertiser’s drawing. Camera symbols show estimated viewpoints, with directions relative to the sketch.</p>
+<p>The number in parentheses after a town name is its population, including all districts. Hover over the number for the reference date. The downloadable JSON links to the official figures for each municipality.</p>
+/*HELP*/
+/*AREA_NOTE*/
+<p>Numbers on the map group nearby listings. Select a number to see those homes, or click a location on a card to open its map. When the advertiser gives only a street, district or town, the map shows an approximate location.</p>
+<p>English summaries and selected images come from the linked portals and agency listings. Photos belong to the respective advertisers. This is a dated snapshot. Confirm availability, costs and terms with the advertiser. Favourites are stored only in this browser. Use Copy favourites to copy a search request with listing links, prices and descriptions. You decide when to share it.</p>
+</details>
+<footer><div class="row"><span id="stamp"></span><button class="link" id="download">Download listings JSON ↓</button></div></footer>
+</main>
+<div id="copyDock" hidden>
+<div id="storageWarning" role="status" hidden>Browser storage unavailable. Changes to favourites will be lost on reload.</div>
+<div id="copyStatus" role="status" aria-live="polite"></div>
+<button type="button" class="btn primary" id="copyFav" title="Copy all favourites for the next search"></button>
+</div>
+<dialog id="viewer" aria-label="Full screen apartment viewer" aria-describedby="viewerHelp">
+ <div class="viewerBar">
+  <button type="button" class="btn" id="exitViewer" aria-label="Back to list" title="Back to list (Esc)" autofocus></button>
+  <div class="viewerNav">
+   <button id="prevOffer" aria-label="Previous apartment" title="Previous apartment (↑)"></button>
+   <span id="offerPosition" aria-live="polite" aria-atomic="true"></span>
+   <button id="nextOffer" aria-label="Next apartment" title="Next apartment (↓)"></button>
+  </div>
+  <div id="viewerActions"></div>
+ </div>
+ <div id="viewerStage"></div>
+ <div id="viewerHelp"><span><kbd>←</kbd><kbd>→</kbd> Photos</span><span><kbd>↑</kbd><kbd>↓</kbd> or scroll for apartments</span><span><kbd>S</kbd> Star / unstar</span><span><kbd>Esc</kbd> Back to list</span></div>
+</dialog>
+<dialog id="manual" aria-labelledby="copyHeading"><h2 id="copyHeading">Copy your favourites</h2>
+<p>Automatic copying was blocked. Select the text below, copy it and paste it into the chat.</p>
+<textarea id="exportText" readonly aria-label="Favourites for the next search"></textarea><button class="btn primary" id="dismiss">Done</button></dialog>
+<dialog id="modal"  aria-labelledby="modalTitle"></dialog>
+<dialog id="planDialog" aria-labelledby="planTitle"></dialog>
+<dialog id="planImage" aria-label="Enlarged listing image"></dialog>
+<dialog id="locationDialog" aria-labelledby="mapHeading">
+ <div class="row mapHead"><div><h2 id="mapHeading"></h2><p id="mapHome"></p></div><button class="mapClose" aria-label="Close location map"></button></div>
+ <div id="localMap" class="mapCanvas" aria-label="Listing and nearby cities"></div>
+ <div class="distanceRow"><span>Straight-line distances from the map pin</span><dl id="distances"></dl></div>
+ <div class="row mapFoot"><span id="accuracy"></span><a id="openMap" class="link" target="_blank" rel="noopener noreferrer">OpenStreetMap ↗</a></div>
+</dialog>
+<dialog id="groupDialog" aria-labelledby="groupHeading">
+ <div class="row mapHead"><h2 id="groupHeading"></h2><button class="mapClose" aria-label="Close apartments"></button></div>
+ <div id="groupList"></div>
+</dialog>
+<script>/*LEAFLET_JS*/</script>
+<script id="data" type="application/json">/*DATA*/</script>
+<script id="photos" type="application/json">/*PHOTOS*/</script>
+<script id="thumbnails" type="application/json">/*THUMBNAILS*/</script>
+<script>
+/*APP*/
+</script>
+</body></html>

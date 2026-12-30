@@ -1,0 +1,308 @@
+/* The existing gallery palette is the light theme. Follow OS changes without a reload. */
+:root {
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cream: #101a18;
+    --ink: #e7f2eb;
+    --muted: #a9bdb4;
+    --line: #33463f;
+    --green: #91dfc2;
+    --pale: #253f36;
+    --rust: #ffb48c;
+    --surface: #192925;
+    --bar: #14231f;
+    --control: #20332e;
+    --edge: #425b51;
+    --copy: #c6d6ce;
+    --active: #94dfbf;
+    --on-active: #0e3429;
+    --mat: #0c1614;
+  }
+  header,
+  .bar {
+    background: var(--bar);
+  }
+  .hero {
+    background: linear-gradient(112deg, #172e29, #213535 63%, #304244);
+    border-color: var(--line);
+  }
+  .land {
+    --sun: #f6d79e;
+    --ridge: #415c59;
+    --hills: #35534d;
+    --wood: #294941;
+    --meadow: #203f38;
+    --field: #16342e;
+    --foreground: #102722;
+    --plaster: #aa9a7e;
+    --shaded: #726f60;
+    --roof: #985c47;
+    --windows: #ffe0a2;
+    --tower: #c3b293;
+    --stone: #8e836e;
+    --pine: #30564a;
+    --needles: #142e28;
+  }
+  h1 span,
+  .notice {
+    color: var(--rust);
+  }
+  .hero p,
+  #collectionNote,
+  .desc,
+  .copy,
+  .move,
+  .cost p,
+  .planNote,
+  .planAnalysis {
+    color: var(--copy);
+  }
+  #summaryLine span + span,
+  .cost .sum,
+  #distances div + div,
+  #roomPhotos,
+  .planButton b {
+    border-color: var(--edge);
+  }
+  .btn,
+  .filter,
+  .column-buttons,
+  .planButton,
+  .viewerNav button,
+  #viewerHelp kbd,
+  .planTools button,
+  #manual textarea {
+    background: var(--control);
+    border-color: var(--edge);
+  }
+  .toggle {
+    border-color: var(--edge);
+  }
+  .btn:hover,
+  .filter:hover,
+  .filter:focus-within,
+  .toggle:hover,
+  .mapClose:hover,
+  .groupHome:hover {
+    background: #2b493e;
+    border-color: #759a8a;
+  }
+  .switch {
+    background: #5b7068;
+  }
+  .toggle[aria-pressed="true"] .switch:after {
+    background: var(--on-active);
+  }
+  .btn.primary,
+  .btn[aria-pressed="true"],
+  .column-buttons button[aria-pressed="true"],
+  .planTools button[aria-pressed="true"],
+  #collections button[aria-pressed="true"],
+  #copyStatus,
+  #storageWarning {
+    color: var(--on-active);
+    background: var(--active);
+    border-color: var(--active);
+  }
+  .btn.primary:hover,
+  #copyFav:hover {
+    background: #b4efd5;
+  }
+  .n,
+  #collections button[aria-pressed="true"] b {
+    color: var(--ink);
+    background: #254c40;
+  }
+  #collections {
+    background: var(--control);
+  }
+  #collections b {
+    background: #354a42;
+  }
+  #copyFav {
+    box-shadow:
+      0 4px 24px #0007,
+      0 0 0 2px var(--cream);
+  }
+  #favouritesOnly[aria-pressed="true"],
+  #saved[aria-pressed="true"] {
+    color: #ffda87;
+    background: #49391b;
+    border-color: #b1914e;
+  }
+  .card,
+  dialog,
+  .planHead,
+  #groupDialog .mapHead {
+    background: var(--surface);
+  }
+  dialog::backdrop {
+    background: #030b09ce;
+  }
+  .cost,
+  .distanceRow {
+    background: var(--control);
+  }
+  .gallery,
+  .grid[data-columns="1"] .gallery,
+  dialog .gallery,
+  #viewer .gallery,
+  #planImage {
+    background: var(--mat);
+  }
+  @media (min-width: 840px) {
+    .grid[data-columns="1"] .card {
+      background: linear-gradient(to right, var(--mat) 55%, var(--surface) 55%);
+    }
+  }
+  .arr,
+  .save,
+  .close button {
+    background: #11221fdb;
+    color: var(--ink);
+    box-shadow: 0 0 0 1px #ffffff42;
+  }
+  .arr:hover,
+  .save:hover,
+  .close button:hover {
+    background: #26463b;
+  }
+  .save[aria-pressed="true"] {
+    color: #ffda87;
+  }
+  .pill,
+  .kitchen {
+    background: #204739;
+    color: #abefd2;
+  }
+  .pill.near,
+  .kitchen:is(
+    [data-status="monthly"],
+    [data-status="buyout"],
+    [data-status="takeover"]
+  ) {
+    background: #49351e;
+    color: #ffd392;
+  }
+  .kitchen[data-status="unknown"] {
+    background: #30403f;
+    color: #c6d6d3;
+  }
+  .kitchen[data-status="none"] {
+    background: #512e2b;
+    color: #ffbbb1;
+  }
+  button.loc {
+    text-decoration-color: #578d78;
+  }
+
+  /* Transform only the basemap. Photos, pins and labels retain their own colours. */
+  #mapBlock,
+  .mapCanvas {
+    background: #1b2b29;
+    border-color: var(--line);
+  }
+  .mapCanvas .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) saturate(0.55) brightness(1.15)
+      contrast(0.82);
+  }
+  .mapCanvas .leaflet-control-attribution,
+  .mapCanvas.noTiles:before,
+  .mapCanvas .leaflet-control-zoom a {
+    background: var(--control);
+    color: var(--ink);
+    border-color: var(--edge);
+  }
+  .mapCanvas .leaflet-control-zoom a:hover {
+    background: #315447;
+  }
+  .mapCanvas .leaflet-control-zoom a.leaflet-disabled {
+    color: #879b93;
+  }
+  .cityName {
+    color: #d6e1ea;
+    background: #192a34f5;
+    box-shadow: 0 0 0 1px #acc3d244;
+  }
+  .cityMark:not(.outside):after,
+  .cityName.shared:before,
+  .cityLine {
+    background: #a4b9ca;
+  }
+  .cityMark.outside:after {
+    border-left-color: #a4b9ca;
+  }
+  .homePin,
+  .homePin.single {
+    background: var(--active);
+    color: var(--on-active);
+    border-color: #12241f;
+  }
+  .homePin:hover,
+  .homePin:focus-visible {
+    background: var(--rust);
+  }
+  .locationPin svg {
+    fill: var(--active);
+    stroke: var(--mat);
+  }
+
+  /* Shared by the room diagram and miniature camera views. */
+  .planBoard,
+  .cameraPlan {
+    --plan-bath: #274855;
+    --plan-outside: #394e33;
+    --plan-hall: #393f40;
+    --plan-living: #544537;
+    --plan-kitchen: #573e36;
+    --plan-bedroom: #27483d;
+    --plan-wall: #a9c4b8;
+    --plan-outline: #a9c4b8;
+    --plan-hatching: #deefe52e;
+    --plan-origin: #499478;
+    background-color: #12211e;
+  }
+  .planBoard {
+    background-image: radial-gradient(#354b43 0.75px, transparent 0.8px);
+  }
+  .planButton b {
+    color: var(--muted);
+  }
+  .planMeter {
+    background: var(--line);
+  }
+  .drawing text {
+    fill: var(--ink);
+  }
+  .drawing [data-room]:hover .space {
+    filter: brightness(1.2);
+  }
+  .drawing [data-room]:focus-visible .space,
+  .drawing [aria-pressed="true"] .space {
+    fill: var(--active);
+  }
+  .drawing [data-room]:focus-visible text,
+  .drawing [aria-pressed="true"] text {
+    fill: var(--on-active);
+  }
+  .drawingKey i {
+    background: repeating-linear-gradient(
+      135deg,
+      #79988a 0 1px,
+      transparent 1px 5px
+    );
+  }
+  .drawingKey span + span i {
+    background: linear-gradient(
+      transparent 46%,
+      var(--plan-wall) 46% 58%,
+      transparent 58%
+    );
+  }
+  .drawingKey span + span i:before {
+    border-color: var(--plan-wall);
+    background: var(--surface);
+  }
+}
