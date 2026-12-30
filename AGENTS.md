@@ -16,3 +16,20 @@ This public repository is the shared source for rental and purchase galleries. K
 5. Run `python -m unittest discover -s tests`, then `python build.py SLUG` and `python tests/smoke.py SLUG`. For shared changes check both modes. Keep published JSON free of private notes. Every field can be downloaded by a visitor.
 6. When asked to deploy, use `python publish.py SLUG` for the html-share upload. It stages `SLUG.html` after verifying `SLUG-images/`. Only publish the requested deployments. Preserve existing paths, avoid deleting old photos and never bypass a remote hash mismatch. Check the extensionless URL with curl for HTTP 200 and HTML content, then run `python tests/smoke.py --live SLUG`.
 7. Before committing, inspect `git diff --cached --name-only` and the staged content. Never force-add ignored inputs or build outputs. Back up unpublished work privately.
+
+## Release the shared viewer
+
+Use the local checkout on `main` with its private deployment inputs. Push directly to `origin/main` and compare `git rev-parse HEAD` with `git ls-remote origin refs/heads/main` before publishing. The html-share host serves static files. It has no application checkout to pull, service to restart or Nix build to run. Resolve its SSH identity, absolute upload directory and HTTPS origin through the html-share skill and ignored `data/host.json` only.
+
+For a shared release covering both markets, run the following from the repository root with Chrome installed. Run the first three checks before committing. After the push, publish those same tested builds without editing the inputs or source.
+
+```sh
+source .venv/bin/activate
+python -m unittest discover -s tests
+python build.py kinzigtal-rentals kinzigtal-buy
+python tests/smoke.py --channel chrome kinzigtal-rentals kinzigtal-buy
+python publish.py kinzigtal-rentals kinzigtal-buy
+python tests/smoke.py --channel chrome --live kinzigtal-rentals kinzigtal-buy
+```
+
+The publisher uses curl to check each extensionless response for HTTP 200, HTML content type and byte equality with the tested build. It records the verified hash in each local data directory. If a release stops partway through, check each deployment separately before retrying.

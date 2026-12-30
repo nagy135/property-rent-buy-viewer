@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fffefa">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14231f">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#133232">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>/*TITLE*/</title>
@@ -12,29 +12,22 @@
 </head>
 <body>
 <header><div class="wrap row">
-<div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 19 17 6l14 13v13H3Z"/><path d="M20 9l5-4 12 12v15H25M11 32V21h9v11"/><circle cx="17" cy="15" r="2" fill="#b76642" stroke="none"/></svg>/*BRAND*/</div>
-<div class="actions"><span id="date" class="mini"></span><button class="btn" id="saved" aria-pressed="false"></button></div>
+ <h1 class="brand">/*BRAND*/</h1>
+ <button type="button" id="conditions" aria-haspopup="dialog" aria-controls="criteria"></button>
 </div></header>
-<section class="hero"><div class="wrap">
-<svg class="land" aria-hidden="true" viewBox="0 0 700 215" preserveAspectRatio="xMaxYMax slice">
-<defs>
-<g id="tree"><path fill="var(--pine, #698675)" d="M0 0l-2-42-9 24h5l-8 12H0"/><path fill="var(--needles, #3f695b)" d="M0 0l-2-42 10 24H4l8 12H0"/></g>
-<g id="home"><path fill="var(--plaster, #f3e7cc)" d="M0 0v-22l13-16 13 16V0"/><path fill="var(--shaded, #d2c5a6)" d="M26 0v-22h32V0"/><path fill="var(--roof, #af6044)" d="M13-38h34l13 17H25z"/><path stroke="#794936" stroke-width="2" fill="none" d="m-2-20 15-19 14 19"/><path stroke="var(--windows, #52685b)" stroke-width="4" d="M6-17v6m13-6v6m13-6v6m8-6v6m8-6v6M13-26v5m0 12v9"/><path stroke="#885c43" fill="none" d="M1-9h24M1-20h24M1-20 12-9l13-11"/></g>
-<g id="tower"><path fill="var(--tower, #f4e3bf)" d="M0 0v-54h18V0"/><path fill="var(--stone, #c6b598)" d="M18 0v-54h10V0"/><path fill="#355748" d="M-3-52 13-107l18 55-13-7-9 7z"/><path fill="#567768" d="M-3-52 13-107 9-52z"/><path stroke="#80543c" d="M13-100v-17m-4 4h8"/><circle cx="9" cy="-40" r="5" fill="#485d50"/><path fill="none" stroke="#f7dbab" d="M9-44v4l3 2"/><path stroke="#61675a" stroke-width="3" d="M6-30v11m6-11v11m10-26v12"/></g>
-</defs>
-<circle fill="var(--sun, #efb482)" cx="494" cy="90" r="45"/>
-<g fill="none" stroke="#6b8673" stroke-width="1.5" stroke-linecap="round"><path d="M380 48q6-1 9 4 2-6 10-7m-2 17q5-1 8 3 2-5 8-5m-53 6q4 0 7 3 3-4 7-5"/></g>
-<path fill="var(--ridge, #d8e2d4)" d="M0 170Q110 140 186 147T354 106Q405 88 471 124T700 74V220H0"/>
-<path fill="var(--hills, #b5cab8)" d="M0 164Q68 120 160 148T360 150Q560 125 620 88T720 84V220H0"/>
-<path fill="var(--wood, #94b29a)" d="M0 174Q100 149 190 153T412 183Q500 120 587 132T700 111V220H0"/>
-<path fill="var(--meadow, #759b83)" d="M0 189Q108 150 280 186T495 179T700 135V221H0"/>
-<g id="village"></g>
-<path fill="var(--field, #517964)" d="M0 214Q122 172 267 198T435 194Q530 170 615 187L720 156V220H0"/>
-<path fill="var(--foreground, #335b4d)" d="M234 218Q310 206 392 213Q484 185 528 197T699 183V221Z"/>
-</svg>
-<div class="kicker">/*KICKER*/</div>
-<h1 id="route"></h1><p id="subtitle"></p><div id="summaryLine"></div>
-</div></section>
+<dialog id="criteria" aria-labelledby="criteriaHeading" aria-describedby="criteriaMeta">
+ <div class="whyHead">
+  <div><h2 id="criteriaHeading">Why these homes?</h2><p id="criteriaMeta"></p></div>
+  <button id="criteriaClose" type="button" aria-label="Close selection criteria" autofocus></button>
+ </div>
+ <dl id="whyRules"></dl>
+ <p id="whyExceptions"></p>
+ <div class="perHome">
+  <label for="whyHome">How does a specific home compare?</label>
+  <select id="whyHome" aria-controls="whyMatch"></select>
+  <div id="whyMatch" aria-live="polite" hidden></div>
+ </div>
+</dialog>
 <div class="bar"><div id="filters" class="wrap filters"></div></div>
 <main class="wrap">
 <div class="collections">
@@ -48,7 +41,7 @@
 </section>
 <p id="railNotice" hidden></p>
 <div class="row settings">
- <div class="line"><h2 aria-live="polite" id="results"></h2><button class="reset" id="reset" hidden>Clear filters</button></div>
+ <div class="line"><h2 aria-live="polite" id="results"></h2><button class="btn" id="saved" aria-pressed="false"></button><button class="reset" id="reset" hidden>Clear filters</button></div>
  <div class="list-tools">
   <div id="sort"></div>
   <div class="column-picker" id="columns" role="group" aria-label="Listings per row" hidden>

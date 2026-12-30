@@ -6,22 +6,6 @@ const gap = (o) =>
     ? "On target"
     : eur(Math.abs(delta(o))) + (delta(o) > 0 ? " over" : " under");
 const perM = (o) => Math.round(o.price / o.sqm);
-$("#subtitle").innerHTML =
-  "<b>" +
-  homes.length +
-  ' flats for sale</b><span class="sep"> &nbsp;·&nbsp; </span><span class="unit"><b>' +
-  homes.filter((o) => delta(o) <= 0).length +
-  "</b> at or below " +
-  eur(data.budget) +
-  "</span>";
-$("#summaryLine").innerHTML =
-  "<span>" +
-  homes.filter((o) => o.rooms >= 3).length +
-  " with 3+ rooms</span><span>" +
-  homes.filter((o) => o.town === data.route[0]).length +
-  " in " +
-  esc(data.route[0]) +
-  "</span>";
 const inCollection = (o, id = collection) =>
   id === "latest"
     ? isAddition(o)
@@ -129,3 +113,14 @@ const searchInstructions = () => [
     " including mandatory purchases and clearly state any overrun. Check Hausgeld, broker fees, renovations and possession.",
 ];
 const mapPrice = (o, view) => eur(price(o)) + " · " + gap(o);
+
+function selectionRules() {
+  return {
+    priceTitle: `Up to ${eur(data.budget)}`,
+    priceNote:
+      "We add compulsory purchases such as parking to the asking price. Taxes, notary, registration, commission and renovations are separate.",
+    useTitle: "When you can move in",
+    useNote:
+      "We favour homes you can move into. Tenanted flats and uncertain handovers remain visible for comparison. Check possession, monthly Hausgeld and any major work.",
+  };
+}

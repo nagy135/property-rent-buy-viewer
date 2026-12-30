@@ -1,181 +1,553 @@
-/* The existing gallery palette is the light theme. Follow OS changes without a reload. */
+/* Riverbend */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
+  --ink: #103e3e;
+  --paper: #fff;
+  --cream: #f4faf8;
+  --green: #00685f;
+  --rust: #c35428;
+  --sky: #def4ee;
+  --mat: #0b3534;
+  --on: #fff;
+  --veil: #0b3534b9;
+  --round: 21px;
+  --button: 24px;
+  --display: "bricolage-grotesque", "dm-sans", sans-serif;
+  --surface: var(--paper);
+  --muted: color-mix(in srgb, var(--ink) 77%, var(--paper));
+  --line: color-mix(in srgb, var(--ink) 17%, var(--paper));
+  --pale: color-mix(in srgb, var(--green) 11%, var(--paper));
+  --copy: var(--muted);
+  --control-edge: var(--line);
+}
+header,
+.bar,
+dialog,
+.card,
+.planHead,
+#groupDialog .mapHead,
+.btn,
+.filter,
+.planButton,
+.viewerNav button,
+#viewerHelp kbd,
+.planTools button,
+#manual textarea,
+.column-buttons,
+.mapCanvas .leaflet-control-zoom a {
+  background: var(--paper);
+  border-color: var(--line);
+}
+
+.desc,
+.copy,
+.move,
+.cost p,
+#collectionNote,
+.planAnalysis,
+.planNote,
+.planButton b,
+.money .within {
+  color: var(--muted);
+}
+
+.cost .sum,
+.planButton b {
+  border-color: var(--line);
+}
+.notice {
+  color: var(--rust);
+}
+h1,
+h2,
+h3,
+#worthDialog h2 {
+  font-weight: 600;
+  letter-spacing: -0.036em;
+}
+.settings {
+  padding: 18px 0;
+}
+#collections,
+.n,
+.cost,
+.distanceRow,
+.planBoard,
+.btn:hover,
+.filter:hover,
+.toggle:hover,
+.groupHome:hover,
+.mapClose:hover,
+.btn:focus-visible,
+.planButton:hover {
+  background-color: var(--pale);
+  border-color: var(--line);
+}
+#collections b {
+  background: var(--paper);
+}
+#collections button[aria-pressed="true"] b {
+  background: #ffffff33;
+}
+.btn.primary,
+#copyFav,
+#collections button[aria-pressed="true"],
+.btn[aria-pressed="true"],
+.toggle[aria-pressed="true"],
+.column-buttons button[aria-pressed="true"],
+.planTools button[aria-pressed="true"],
+.homePin,
+.drawing [aria-pressed="true"] .space {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--on);
+  fill: var(--green);
+}
+.homePin {
+  border-color: var(--paper);
+}
+.homePin.single,
+.pill,
+.kitchen[data-status="included"] {
+  background: var(--paper);
+  color: var(--green);
+  border-color: var(--green);
+}
+.locationPin svg {
+  fill: var(--green);
+}
+.planMeter i {
+  background: var(--green);
+}
+.btn,
+.filter,
+.toggle,
+.planButton,
+.column-buttons,
+#collections,
+#collections button,
+.cost,
+.worth,
+.planTools button,
+#mapBlock .btn,
+.close .share,
+.viewerNav button,
+#copyFav {
+  border-radius: var(--button);
+}
+#mapBlock,
+.card,
+#viewer .card,
+dialog:not(#viewer),
+.thumbs button {
+  border-radius: var(--round);
+  border-color: var(--line);
+}
+
+.arr,
+.save,
+.close button {
+  background: var(--paper);
+  color: var(--ink);
+}
+dialog::backdrop {
+  background: var(--veil);
+  backdrop-filter: blur(4px);
+}
+#viewer .gallery,
+dialog .gallery,
+.grid[data-columns="1"] .gallery {
+  background: var(--mat);
+}
+#viewer .content {
+  overflow: auto;
+  justify-content: safe center;
+}
+#viewer .viewerNav {
+  color: var(--green);
+}
+#viewerHelp kbd,
+.mapClose {
+  color: var(--ink);
+}
+.content .foot button,
+.detail .end .btn {
+  font-weight: 700;
+}
+.card .foot button {
+  color: var(--ink);
+}
+#modal .detail {
+  padding-top: 16px;
+}
+#modal .thumbs {
+  padding: 12px 16px 3px;
+}
+.worthScale {
+  border-radius: var(--button);
+}
+#modal .cost .sum,
+.scoreLine strong,
+.planKicker,
+.roomTitle b,
+.money strong,
+.link {
+  color: var(--green);
+}
+
+@media (min-width: 1091px) {
+  .filters {
+    gap: 7px;
+  }
+  .filter {
+    padding-inline: 10px;
+  }
+  .collections {
+    flex-wrap: wrap;
+    row-gap: 5px;
+  }
+  #collectionNote {
+    flex: 1;
+    min-width: 170px;
+  }
+}
+
+@media (max-width: 660px) {
+  .settings {
+    padding: 13px 0;
+  }
+  .detail h2 {
+    font-size: 26px;
+  }
+  .filters {
+    gap: 7px;
+  }
+  .wrap {
+    width: 93%;
+  }
+}
+@media (max-width: 380px) {
+  .filterToggles .toggle {
+    font-size: 11px;
+  }
+}
+
+#mapBlock {
+  background: var(--pale);
+  border: 3px solid var(--paper);
+  box-shadow: 0 1px 5px #204a3524;
+}
+.grid {
+  gap: 18px;
+}
+.grid .card {
+  padding: 7px;
+  box-shadow: 0 5px 16px #03433109;
+}
+.grid .gallery {
+  border-radius: 16px;
+}
+.grid .content {
+  padding: 14px 12px 10px;
+}
+.content .money strong {
+  font-family: var(--display);
+  font-size: 30px;
+}
+#modal .cost {
+  border-radius: 18px;
+}
+.planHead {
+  background: var(--sky);
+}
+.worth {
+  padding: 5px 11px;
+}
+.planBoard {
+  background-image: none;
+}
+.spec .kitchen {
+  border-radius: 18px;
+}
+#viewer {
+  background: #daede9;
+}
+.foot button.link {
+  background: var(--pale);
+  padding: 9px 13px;
+  border-radius: 20px;
+}
+#viewer #offerPosition {
+  color: var(--ink);
+}
+.gallery .count,
+#planImage .count,
+.roomShots b {
+  color: #fff;
+  background: #101519dc;
+}
+.mapCanvas .leaflet-control-attribution {
+  font-size: 10px;
+}
+.mapCanvas .leaflet-control-attribution a {
+  color: inherit;
+}
+@media (max-width: 490px) {
+  .mapCanvas .leaflet-control-attribution {
+    font-size: 8px;
+  }
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --cream: #101a18;
-    --ink: #e7f2eb;
-    --muted: #a9bdb4;
-    --line: #33463f;
-    --green: #91dfc2;
-    --pale: #253f36;
-    --rust: #ffb48c;
-    --surface: #192925;
-    --bar: #14231f;
-    --control: #20332e;
-    --edge: #425b51;
-    --copy: #c6d6ce;
-    --active: #94dfbf;
-    --on-active: #0e3429;
-    --mat: #0c1614;
+    color-scheme: dark;
+    --ink: #e4f7f2;
+    --cream: #0b2021;
+    --paper: #133232;
+    --sky: #133e42;
+    --mat: #081c1b;
+    --green: #70e0c3;
+    --rust: #ffb678;
+    --on: #0b2021;
+    --veil: #081c1bcf;
+    --muted: color-mix(in srgb, var(--ink) 76%, var(--paper));
+    --copy: color-mix(in srgb, var(--ink) 87%, var(--paper));
+    --pale: color-mix(in srgb, var(--green) 12%, var(--paper));
+    --line: color-mix(in srgb, var(--ink) 21%, var(--paper));
+    --control-edge: color-mix(in srgb, var(--ink) 34%, var(--paper));
+    --danger: #ffaca8;
+    --danger-bg: #48252d;
+    --warn: #493420;
+    --warn-ink: #ffda90;
   }
-  header,
-  .bar {
-    background: var(--bar);
-  }
-  .hero {
-    background: linear-gradient(112deg, #172e29, #213535 63%, #304244);
-    border-color: var(--line);
-  }
-  .land {
-    --sun: #f6d79e;
-    --ridge: #415c59;
-    --hills: #35534d;
-    --wood: #294941;
-    --meadow: #203f38;
-    --field: #16342e;
-    --foreground: #102722;
-    --plaster: #aa9a7e;
-    --shaded: #726f60;
-    --roof: #985c47;
-    --windows: #ffe0a2;
-    --tower: #c3b293;
-    --stone: #8e836e;
-    --pine: #30564a;
-    --needles: #142e28;
-  }
-  h1 span,
-  .notice {
-    color: var(--rust);
-  }
-  .hero p,
-  #collectionNote,
   .desc,
   .copy,
   .move,
   .cost p,
-  .planNote,
-  .planAnalysis {
+  #collectionNote,
+  .planAnalysis,
+  .planNote {
     color: var(--copy);
-  }
-  #summaryLine span + span,
-  .cost .sum,
-  #distances div + div,
-  #roomPhotos,
-  .planButton b {
-    border-color: var(--edge);
-  }
-  .btn,
-  .filter,
-  .column-buttons,
-  .planButton,
-  .viewerNav button,
-  #viewerHelp kbd,
-  .planTools button,
-  #manual textarea {
-    background: var(--control);
-    border-color: var(--edge);
-  }
-  .toggle {
-    border-color: var(--edge);
-  }
-  .btn:hover,
-  .filter:hover,
-  .filter:focus-within,
-  .toggle:hover,
-  .mapClose:hover,
-  .groupHome:hover {
-    background: #2b493e;
-    border-color: #759a8a;
-  }
-  .switch {
-    background: #5b7068;
-  }
-  .toggle[aria-pressed="true"] .switch:after {
-    background: var(--on-active);
-  }
-  .btn.primary,
-  .btn[aria-pressed="true"],
-  .column-buttons button[aria-pressed="true"],
-  .planTools button[aria-pressed="true"],
-  #collections button[aria-pressed="true"],
-  #copyStatus,
-  #storageWarning {
-    color: var(--on-active);
-    background: var(--active);
-    border-color: var(--active);
-  }
-  .btn.primary:hover,
-  #copyFav:hover {
-    background: #b4efd5;
-  }
-  .n,
-  #collections button[aria-pressed="true"] b {
-    color: var(--ink);
-    background: #254c40;
-  }
-  #collections {
-    background: var(--control);
-  }
-  #collections b {
-    background: #354a42;
-  }
-  #copyFav {
-    box-shadow:
-      0 4px 24px #0007,
-      0 0 0 2px var(--cream);
-  }
-  #favouritesOnly[aria-pressed="true"],
-  #saved[aria-pressed="true"] {
-    color: #ffda87;
-    background: #49391b;
-    border-color: #b1914e;
-  }
-  .card,
-  dialog,
-  .planHead,
-  #groupDialog .mapHead {
-    background: var(--surface);
-  }
-  dialog::backdrop {
-    background: #030b09ce;
-  }
-  .cost,
-  .distanceRow {
-    background: var(--control);
-  }
-  .gallery,
-  .grid[data-columns="1"] .gallery,
-  dialog .gallery,
-  #viewer .gallery,
-  #planImage {
-    background: var(--mat);
-  }
-  @media (min-width: 840px) {
-    .grid[data-columns="1"] .card {
-      background: linear-gradient(to right, var(--mat) 55%, var(--surface) 55%);
-    }
   }
   .arr,
   .save,
   .close button {
-    background: #11221fdb;
-    color: var(--ink);
     box-shadow: 0 0 0 1px #ffffff42;
   }
   .arr:hover,
   .save:hover,
-  .close button:hover {
-    background: #26463b;
+  .close button:hover,
+  .groupHome:hover {
+    background: var(--pale);
   }
-  .save[aria-pressed="true"] {
-    color: #ffda87;
+  .toggle {
+    color: var(--ink);
+  }
+  .switch:after {
+    background: var(--ink);
+  }
+  .mapCanvas.noTiles:before {
+    color: var(--ink);
+    background: var(--paper);
+  }
+  .mapCanvas .leaflet-control-zoom a.leaflet-disabled {
+    color: var(--muted);
+  }
+  .cityMark.outside:after {
+    border-left-color: var(--muted);
+  }
+  .drawing [data-room]:hover .space {
+    filter: brightness(1.2);
+  }
+  .drawingKey span + span i:before {
+    border-color: var(--plan-wall);
+    background: var(--paper);
+  }
+  .review,
+  button.review {
+    --red: var(--danger);
+    --stroke: #a45360;
+    --tint: var(--danger-bg);
+  }
+  .money .over {
+    color: var(--danger);
+  }
+  .money .within {
+    color: var(--green);
+  }
+  :focus-visible {
+    outline-color: var(--rust);
+  }
+  #manual textarea,
+  .planButton,
+  #viewerHelp kbd,
+  .mapClose,
+  .column-buttons {
+    color: var(--ink);
+    border-color: var(--control-edge);
+  }
+  #cards .gallery,
+  .gallery:has(.noPhoto) {
+    background-color: var(--mat);
+  }
+  :root .grid[data-columns="1"] .card {
+    background-color: var(--paper);
+  }
+  :root #planImage {
+    background: var(--mat);
+  }
+  #cards .save[aria-pressed="true"],
+  dialog .save[aria-pressed="true"] {
+    color: #ffdc76;
+  }
+  #cards .save[aria-pressed="true"] svg,
+  dialog .save[aria-pressed="true"] svg {
+    fill: #ffc348;
+    stroke: #ffdf92;
+  }
+  #saved[aria-pressed="true"],
+  #favouritesOnly[aria-pressed="true"] {
+    background: #4b371f;
+    color: #ffe0a2;
+    border-color: #96733d;
+  }
+  #saved[aria-pressed="true"] svg,
+  #favouritesOnly[aria-pressed="true"] svg {
+    color: #ffd675;
+  }
+  :root .mapCanvas {
+    background: var(--mat);
+  }
+  :root .mapCanvas .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(174deg) saturate(0.62) brightness(1.42)
+      contrast(0.79);
+  }
+  :root .mapCanvas .leaflet-control-attribution,
+  .mapCanvas .leaflet-control-zoom a {
+    color: var(--ink);
+    background: var(--paper);
+    border-color: var(--line);
+  }
+  .mapCanvas .cityName {
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  :root .mapCanvas .leaflet-control-zoom a:hover,
+  .column-buttons button:hover {
+    background: var(--pale);
+  }
+  .cityMark:not(.outside):after,
+  .cityLine {
+    background: var(--muted);
+  }
+  :root .planBoard,
+  :root .cameraPlan {
+    --plan-bath: #244562;
+    --plan-outside: #374d39;
+    --plan-hall: color-mix(in srgb, var(--ink) 16%, var(--paper));
+    --plan-living: #554032;
+    --plan-kitchen: #603635;
+    --plan-bedroom: color-mix(in srgb, var(--green) 22%, var(--paper));
+    --plan-wall: var(--muted);
+    --plan-outline: var(--muted);
+    --plan-hatching: #fff3;
+    --plan-origin: var(--green);
+    color: var(--ink);
+    background-color: var(--mat);
+  }
+  :root .planBoard {
+    background-image: radial-gradient(var(--line) 0.7px, transparent 0.9px);
+  }
+  .planBoard .planNote,
+  .planBoard .roomTitle b,
+  .planBoard .planTools {
+    color: var(--muted);
+  }
+  :root .drawing text {
+    fill: var(--ink);
+  }
+  :root .drawing [data-room]:is(:focus-visible, [aria-pressed="true"]) .space {
+    fill: var(--green);
+  }
+  :root .drawing [data-room]:is(:focus-visible, [aria-pressed="true"]) text {
+    fill: var(--on);
+  }
+  :root .planMeter {
+    background: var(--line);
+  }
+  :root .planMeter i {
+    background: var(--green);
+  }
+  #copyStatus,
+  #storageWarning {
+    background: var(--green);
+    color: var(--on);
+  }
+  :root .mapCanvas .homePin:hover {
+    background: var(--rust);
+    color: var(--on);
+  }
+  :root button.loc {
+    text-decoration-color: var(--muted);
+  }
+
+  :root .grid[data-columns="1"] .card {
+    background-image: none;
+  }
+  #viewer {
+    background: var(--cream);
+  }
+  #viewer .content {
+    background-color: var(--paper);
+  }
+  :root .planHead,
+  :root .cost,
+  :root .distanceRow {
+    background: var(--pale);
+  }
+
+  .mapCanvas .locationPin svg {
+    stroke: var(--mat);
+  }
+  .mapCanvas .homePin {
+    border-color: var(--mat);
+  }
+  .planButton,
+  .column-buttons,
+  .toggle,
+  .filter,
+  .btn,
+  .planTools button,
+  .viewerNav button {
+    border-color: var(--control-edge);
+  }
+  .filter.on {
+    background: var(--pale);
+    border-color: var(--green);
+  }
+  .btn:hover,
+  .filter:hover,
+  .toggle:hover,
+  .btn.primary:hover,
+  .filter:focus-within,
+  .mapClose:hover {
+    background: var(--pale);
+    color: var(--ink);
+  }
+  .switch {
+    background: var(--control-edge);
+  }
+  .toggle[aria-pressed="true"] .switch {
+    background: var(--on);
+  }
+  .toggle[aria-pressed="true"] .switch:after {
+    background: var(--green);
   }
   .pill,
-  .kitchen {
-    background: #204739;
-    color: #abefd2;
+  .kitchen,
+  .kitchen[data-status="included"] {
+    background: var(--pale);
+    color: var(--green);
   }
   .pill.near,
   .kitchen:is(
@@ -183,126 +555,31 @@
     [data-status="buyout"],
     [data-status="takeover"]
   ) {
-    background: #49351e;
-    color: #ffd392;
+    color: var(--warn-ink);
+    background: var(--warn);
   }
   .kitchen[data-status="unknown"] {
-    background: #30403f;
-    color: #c6d6d3;
-  }
-  .kitchen[data-status="none"] {
-    background: #512e2b;
-    color: #ffbbb1;
-  }
-  button.loc {
-    text-decoration-color: #578d78;
-  }
-
-  /* Transform only the basemap. Photos, pins and labels retain their own colours. */
-  #mapBlock,
-  .mapCanvas {
-    background: #1b2b29;
-    border-color: var(--line);
-  }
-  .mapCanvas .leaflet-tile-pane {
-    filter: invert(1) hue-rotate(180deg) saturate(0.55) brightness(1.15)
-      contrast(0.82);
-  }
-  .mapCanvas .leaflet-control-attribution,
-  .mapCanvas.noTiles:before,
-  .mapCanvas .leaflet-control-zoom a {
-    background: var(--control);
-    color: var(--ink);
-    border-color: var(--edge);
-  }
-  .mapCanvas .leaflet-control-zoom a:hover {
-    background: #315447;
-  }
-  .mapCanvas .leaflet-control-zoom a.leaflet-disabled {
-    color: #879b93;
-  }
-  .cityName {
-    color: #d6e1ea;
-    background: #192a34f5;
-    box-shadow: 0 0 0 1px #acc3d244;
-  }
-  .cityMark:not(.outside):after,
-  .cityName.shared:before,
-  .cityLine {
-    background: #a4b9ca;
-  }
-  .cityMark.outside:after {
-    border-left-color: #a4b9ca;
-  }
-  .homePin,
-  .homePin.single {
-    background: var(--active);
-    color: var(--on-active);
-    border-color: #12241f;
-  }
-  .homePin:hover,
-  .homePin:focus-visible {
-    background: var(--rust);
-  }
-  .locationPin svg {
-    fill: var(--active);
-    stroke: var(--mat);
-  }
-
-  /* Shared by the room diagram and miniature camera views. */
-  .planBoard,
-  .cameraPlan {
-    --plan-bath: #274855;
-    --plan-outside: #394e33;
-    --plan-hall: #393f40;
-    --plan-living: #544537;
-    --plan-kitchen: #573e36;
-    --plan-bedroom: #27483d;
-    --plan-wall: #a9c4b8;
-    --plan-outline: #a9c4b8;
-    --plan-hatching: #deefe52e;
-    --plan-origin: #499478;
-    background-color: #12211e;
-  }
-  .planBoard {
-    background-image: radial-gradient(#354b43 0.75px, transparent 0.8px);
-  }
-  .planButton b {
+    background: var(--pale);
     color: var(--muted);
   }
-  .planMeter {
-    background: var(--line);
+  .kitchen[data-status="none"] {
+    background: var(--danger-bg);
+    color: var(--danger);
   }
-  .drawing text {
-    fill: var(--ink);
+  .worthScale:after {
+    background: var(--green);
   }
-  .drawing [data-room]:hover .space {
-    filter: brightness(1.2);
+  #collections button[aria-pressed="true"] b {
+    background: #0002;
   }
-  .drawing [data-room]:focus-visible .space,
-  .drawing [aria-pressed="true"] .space {
-    fill: var(--active);
+
+  #mapBlock {
+    border-color: var(--line);
   }
-  .drawing [data-room]:focus-visible text,
-  .drawing [aria-pressed="true"] text {
-    fill: var(--on-active);
+  #copyFav {
+    box-shadow: 0 4px 18px #0006;
   }
-  .drawingKey i {
-    background: repeating-linear-gradient(
-      135deg,
-      #79988a 0 1px,
-      transparent 1px 5px
-    );
-  }
-  .drawingKey span + span i {
-    background: linear-gradient(
-      transparent 46%,
-      var(--plan-wall) 46% 58%,
-      transparent 58%
-    );
-  }
-  .drawingKey span + span i:before {
-    border-color: var(--plan-wall);
-    background: var(--surface);
+  .grid .card {
+    box-shadow: 0 5px 16px #0002;
   }
 }

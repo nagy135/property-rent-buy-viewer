@@ -63,47 +63,7 @@ const icon = (k) =>
   '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' +
   icons[k] +
   '"/></svg>';
-const use = (id, x, y, s) =>
-  '<use href="#' +
-  id +
-  '" transform="translate(' +
-  x +
-  " " +
-  y +
-  ") scale(" +
-  s +
-  ')"/>';
-$("#village").innerHTML =
-  Array.from({ length: 42 }, (_, i) =>
-    use(
-      "tree",
-      247 + i * 11,
-      186 + Math.sin(i * 0.45) * 10,
-      0.44 + ((i * 31) % 12) * 0.053,
-    ),
-  ).join("") +
-  use("home", 380, 184, 0.68) +
-  use("home", 415, 177, 0.58) +
-  use("tower", 516, 171, 1.12) +
-  use("home", 530, 178, 1.3) +
-  use("tower", 569, 166, 0.83) +
-  use("home", 612, 181, 0.74) +
-  [324, 365, 393, 443, 471, 508, 550, 598, 636]
-    .map((x, i) => use("home", x, 204 - ((i * 7) % 16), 0.69 + (i % 3) * 0.14))
-    .join("") +
-  [302, 314, 372, 422, 427, 486, 594, 632, 650, 668, 682, 693]
-    .map((x, i) =>
-      use(
-        "tree",
-        x,
-        206 - (i % 5) * 4,
-        0.62 + ((i * 11) % 9) * 0.12 + (i > 7 ? 0.7 : 0),
-      ),
-    )
-    .join("");
-$("#date").innerHTML = icon("clock") + "Checked " + date(data.checked);
 $("#stamp").textContent = "Listing snapshot · " + date(data.checked);
-$("#route").innerHTML = data.route.map(esc).join(" <span>→</span> ");
 if (data.railNotice && data.railNotice.until >= data.checked) {
   const notice = $("#railNotice");
   notice.hidden = false;
@@ -113,7 +73,6 @@ if (data.railNotice && data.railNotice.until >= data.checked) {
     esc(data.railNotice.source) +
     '" target="_blank" rel="noopener noreferrer">DB works schedule ↗</a>';
 }
-const fresh = homes.filter((o) => o.group === "new");
 const isAddition = (o) =>
   (data.newsVersions ?? [data.roundStartVersion ?? data.version]).includes(
     o.addedVersion,
@@ -809,9 +768,10 @@ function updateSaved() {
     "</span>";
   $("#copyStatus").textContent = "";
 }
+const gallerySelects = all("#filters select, #sort select");
 function render() {
   updateSaved();
-  all("select").forEach((el) => {
+  gallerySelects.forEach((el) => {
     el.parentElement.querySelector("span").textContent =
       el.selectedOptions[0].textContent;
     el.parentElement.classList.toggle("on", el.selectedIndex > 0);
@@ -910,7 +870,7 @@ function render() {
   updateViewerList(list);
 }
 function clearFilters() {
-  all("select").forEach((s) => (s.selectedIndex = 0));
+  gallerySelects.forEach((s) => (s.selectedIndex = 0));
   onlySaved = centre = false;
   render();
 }
@@ -937,7 +897,7 @@ $("#saved").onclick = () => {
   }
   render();
 };
-all("select").forEach(
+gallerySelects.forEach(
   (s) =>
     (s.onchange = () => {
       render();
@@ -1167,6 +1127,7 @@ $("#download").onclick = () => {
 /*MAP_JS*/
 /*PLAN_JS*/
 /*VIEWER_JS*/
+/*CRITERIA_JS*/
 const startView = new URLSearchParams(location.search);
 if (
   startView.get("group") === "latest" ||

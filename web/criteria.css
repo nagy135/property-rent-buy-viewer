@@ -1,0 +1,255 @@
+header .wrap {
+  height: 42px;
+  min-height: 0;
+  gap: 6px;
+  padding-block: 0;
+}
+header .brand {
+  font: 600 18px/1 var(--display);
+  min-width: 0;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.025em;
+  color: inherit;
+}
+#conditions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  line-height: 1.2;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  min-height: 38px;
+  padding-inline: 5px;
+  margin-right: -5px;
+  border-radius: var(--button);
+}
+#conditions:hover {
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+#conditions .ico {
+  width: 16px;
+  height: 16px;
+}
+#conditions:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.bar #filters {
+  padding-block: 9px;
+}
+.collections {
+  margin-top: 11px;
+}
+.settings .line {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.settings #saved {
+  padding: 5px 10px;
+  gap: 6px;
+  min-height: 33px;
+  font-size: 13px;
+  letter-spacing: normal;
+}
+.settings #saved .ico {
+  width: 16px;
+  height: 16px;
+}
+.settings #saved .n {
+  font-size: 12px;
+}
+#criteria {
+  width: min(590px, 94vw);
+  max-width: 94vw;
+  max-height: min(92dvh, 970px);
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: left;
+  overflow: auto;
+  --space: clamp(16px, 3vw, 26px);
+}
+#criteria .whyHead {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  z-index: 2;
+  padding: 18px var(--space) 15px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+#criteria h2 {
+  color: inherit;
+  font-size: clamp(23px, 3.8vw, 30px);
+  letter-spacing: -0.03em;
+  line-height: 1.16;
+  text-transform: none;
+}
+#criteriaMeta {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 5px 0 0;
+  line-height: 1.35;
+}
+#criteriaClose {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--button);
+  background: var(--pale);
+  color: var(--ink);
+}
+#criteriaClose:hover {
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+#whyRules {
+  margin: 0;
+  padding: 4px var(--space);
+}
+#whyRules .rule {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 12px 0;
+}
+#whyRules .rule + .rule {
+  border-top: 1px solid var(--line);
+}
+#whyRules .ico {
+  color: var(--green);
+  width: 19px;
+  height: 19px;
+  margin-top: 2px;
+}
+#whyRules dt {
+  font-weight: 700;
+  line-height: 1.35;
+}
+#whyRules dd {
+  color: var(--copy);
+  margin: 3px 0 0;
+  font-size: 14px;
+}
+#whyExceptions {
+  margin: 0 var(--space);
+  padding: 12px 14px;
+  background: var(--pale);
+  color: var(--ink);
+  font-size: 14px;
+  border-radius: var(--button);
+}
+#criteria .perHome {
+  padding: 16px var(--space) 20px;
+}
+#criteria .perHome label {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+#whyHome {
+  width: 100%;
+  min-width: 0;
+  display: block;
+  text-overflow: ellipsis;
+  border: 1px solid var(--control-edge);
+  border-radius: var(--button);
+  background: var(--paper);
+  color: inherit;
+  padding: 9px 10px;
+  font-size: 14px;
+}
+#whyMatch {
+  font-size: 14px;
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+}
+#whyMatch p {
+  margin: 5px 0 12px;
+}
+#whyMatch .link {
+  color: var(--green);
+  font-size: 14px;
+}
+@media (max-width: 660px) {
+  header .brand {
+    font-size: 16px;
+  }
+  #conditions {
+    font-size: 12px;
+    gap: 4px;
+  }
+  header .wrap {
+    height: 40px;
+  }
+  #criteria {
+    font-size: 14px;
+  }
+  #criteria .whyHead {
+    padding-block: 14px;
+  }
+  #criteriaMeta {
+    font-size: 12px;
+  }
+  #whyRules .rule {
+    gap: 9px;
+    padding-block: 10px;
+  }
+  #whyRules dd,
+  #whyExceptions {
+    font-size: 13px;
+  }
+  #whyHome {
+    font-size: 16px;
+  }
+  .settings #saved {
+    margin-left: auto;
+    font-size: 12px;
+    padding: 4px 8px;
+    gap: 4px;
+  }
+  .settings .line #results {
+    font-size: min(5.5vw, 23px);
+  }
+  .settings .line #reset {
+    order: 3;
+  }
+}
+@media (max-width: 370px) {
+  header .brand {
+    font-size: 14px;
+  }
+  #conditions {
+    font-size: 11.5px;
+  }
+  .settings .line #results {
+    font-size: 16px;
+  }
+  .settings #saved {
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+  #whyRules .rule {
+    grid-template-columns: 16px minmax(0, 1fr);
+    gap: 7px;
+  }
+  #whyRules .ico {
+    width: 16px;
+    height: 16px;
+  }
+}

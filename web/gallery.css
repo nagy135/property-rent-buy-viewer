@@ -30,21 +30,8 @@
   cursor: pointer;
 }
 :root {
-  --ink: #183f36;
-  --muted: #607169;
-  --line: #dce1db;
-  --cream: #f8f8f3;
-  --green: #176451;
-  --pale: #e7f1e8;
-  --rust: #9c4e2f;
-  --serif: Georgia, "Times New Roman", serif;
   color: var(--ink);
-  font:
-    15px/1.5 -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Arial,
-    sans-serif;
+  font: 15px/1.5 "dm-sans", sans-serif;
 }
 * {
   box-sizing: border-box;
@@ -123,26 +110,10 @@ header {
   background: #fffefa;
   border-bottom: 1px solid var(--line);
 }
-header .wrap {
-  height: 72px;
-}
-.brand {
-  font: bold 23px var(--serif);
-  letter-spacing: -0.8px;
-  gap: 10px;
-}
-.brand svg {
-  width: 35px;
-}
 .mini {
   font-size: 13px;
   color: var(--muted);
   gap: 7px;
-}
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 24px;
 }
 .btn,
 .filter,
@@ -182,50 +153,6 @@ header .wrap {
   padding: 1px 6px;
   border-radius: 6px;
   font-size: 12px;
-}
-.hero {
-  background: #f0f2e7;
-  border-bottom: 1px solid #dce1d7;
-  overflow: hidden;
-}
-.hero .wrap {
-  position: relative;
-  padding: 42px 0 46px;
-  isolation: isolate;
-}
-.land {
-  position: absolute;
-  height: 100%;
-  width: 58%;
-  right: -6%;
-  bottom: 0;
-  z-index: -1;
-  mask-image: linear-gradient(90deg, transparent 0, #000 38%);
-}
-.kicker {
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--green);
-}
-h1 {
-  font: normal clamp(38px, 4.2vw, 64px)/1.13 var(--serif);
-  letter-spacing: -0.05em;
-  margin: 10px 0 13px;
-}
-h1 span {
-  font: normal 0.77em Arial;
-  color: #aa5d3c;
-  vertical-align: 8%;
-  letter-spacing: 0;
-}
-.hero p {
-  font-size: 16px;
-  color: #425c52;
-}
-.hero p b {
-  color: var(--ink);
 }
 .bar {
   background: #fffefa;
@@ -296,7 +223,7 @@ h1 span {
   gap: 12px;
 }
 h2 {
-  font: normal 28px/1.2 var(--serif);
+  font: normal 28px/1.2 var(--display);
   letter-spacing: -0.6px;
 }
 .sort,
@@ -463,7 +390,7 @@ h2 {
   height: 16px;
 }
 h3 {
-  font: normal 23px/1.15 var(--serif);
+  font: normal 23px/1.15 var(--display);
   letter-spacing: -0.55px;
 }
 .spec {
@@ -710,21 +637,9 @@ dialog.zoom .view {
 [hidden] {
   display: none !important;
 }
-@media (min-width: 1500px) {
-  .hero .wrap {
-    padding: 50px 0;
-  }
-  .land {
-    right: -10%;
-  }
-}
 @media (max-width: 1090px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .land {
-    right: -11%;
-    width: 61%;
   }
   .filters {
     gap: 7px;
@@ -749,17 +664,6 @@ dialog.zoom .view {
   }
 }
 @media (max-width: 820px) {
-  .hero .wrap {
-    padding: 32px 0 36px;
-  }
-  .hero p {
-    font-size: 14px;
-  }
-  .land {
-    right: -16%;
-    width: 66%;
-    opacity: 0.85;
-  }
   .filter {
     flex: 1;
   }
@@ -788,44 +692,8 @@ dialog.zoom .view {
   .spec svg {
     width: 14px;
   }
-  .actions {
-    gap: 15px;
-  }
 }
 @media (max-width: 660px) {
-  header .wrap {
-    height: 60px;
-  }
-  .actions .mini {
-    display: none;
-  }
-  .brand {
-    font-size: 21px;
-  }
-  .brand svg {
-    width: 30px;
-  }
-  .hero .wrap {
-    padding: 24px 0 78px;
-  }
-  .hero p {
-    font-size: 13px;
-    max-width: 96%;
-  }
-  .kicker {
-    font-size: 10px;
-  }
-  h1 {
-    font-size: clamp(24px, 6.85vw, 38px);
-    margin: 8px 0;
-  }
-  .land {
-    width: 115%;
-    height: 102px;
-    right: -7%;
-    opacity: 1;
-    mask-image: none;
-  }
   .btn {
     min-height: 39px;
     font-size: 13px;
@@ -924,26 +792,6 @@ dialog.zoom .view {
 }
 
 @media (max-width: 660px) {
-  .hero .wrap {
-    padding-bottom: clamp(91px, 26vw, 112px);
-  }
-  .hero p {
-    font-size: clamp(11px, 3.3vw, 14px);
-    max-width: 100%;
-  }
-  .brand {
-    white-space: nowrap;
-    gap: 6px;
-  }
-  .hero p .unit {
-    white-space: nowrap;
-  }
-  .land {
-    height: clamp(105px, 29vw, 122px);
-    width: 110%;
-    right: -5%;
-    overflow: hidden;
-  }
   .settings .line {
     flex-direction: column;
     align-items: flex-start;
@@ -952,27 +800,7 @@ dialog.zoom .view {
     row-gap: 8px;
   }
 }
-@media (min-width: 426px) and (max-width: 660px) {
-  .land {
-    width: 430px;
-    mask-image: linear-gradient(90deg, transparent, #000 24%);
-  }
-}
 @media (max-width: 370px) {
-  .brand {
-    font-size: 18px;
-  }
-  .brand svg {
-    width: 26px;
-  }
-  .actions .btn {
-    font-size: 12px;
-    padding: 7px 9px;
-    gap: 6px;
-  }
-  .hero p .unit {
-    display: block;
-  }
   .sep {
     display: none;
   }
@@ -1052,18 +880,6 @@ body:has(#copyDock:not([hidden])) footer {
 }
 #manual button {
   margin-left: auto;
-}
-#summaryLine {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 8px;
-  font-size: 13px;
-  color: var(--muted);
-}
-#summaryLine span + span {
-  border-left: 1px solid #bbcaba;
-  padding-left: 12px;
 }
 #favTip {
   font-size: 14px;
@@ -1158,25 +974,6 @@ body:has(#copyDock:not([hidden])) footer {
   .toggle {
     justify-content: center;
   }
-  .actions .btn {
-    font-size: 12px;
-    gap: 6px;
-    padding: 8px 10px;
-  }
-  .brand {
-    font-size: 19px;
-  }
-  .hero .kicker {
-    letter-spacing: 1.6px;
-    font-size: 9px;
-  }
-  #summaryLine {
-    font-size: 12px;
-    gap: 8px;
-  }
-  #summaryLine span + span {
-    padding-left: 8px;
-  }
   #copyDock {
     right: 14px;
     bottom: calc(14px + env(safe-area-inset-bottom));
@@ -1194,22 +991,6 @@ body:has(#copyDock:not([hidden])) footer {
   }
   .detail .end {
     padding-bottom: 25px;
-  }
-}
-@media (max-width: 365px) {
-  .brand {
-    font-size: 16px;
-    gap: 4px;
-  }
-  .brand svg {
-    width: 24px;
-  }
-  .actions .btn {
-    padding: 7px;
-    gap: 4px;
-  }
-  #summaryLine {
-    font-size: 11px;
   }
 }
 .list-tools,
@@ -1694,7 +1475,7 @@ section.review {
   padding: clamp(16px, 5vw, 26px);
 }
 #worthDialog h2 {
-  font: normal 30px/1.2 var(--serif);
+  font: normal 30px/1.2 var(--display);
 }
 #worthHome {
   margin-top: 4px;

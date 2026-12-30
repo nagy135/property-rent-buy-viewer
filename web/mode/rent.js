@@ -1,21 +1,6 @@
 // Pricing, grouping and labels for this market. Loaded once before the gallery renders.
 const price = (o) => (o.warm ?? o.listedPrice) + o.extra;
 const costQuestion = (o) => o.costCheck || "heating";
-$("#subtitle").innerHTML =
-  "<b>" +
-  fresh.length +
-  " corridor homes</b>" +
-  '<span class="sep"> &nbsp;·&nbsp; </span><span class="unit"><b>' +
-  fresh.filter((o) => price(o) < data.preferredBelow).length +
-  "</b> under " +
-  eur(data.preferredBelow) +
-  "</span>";
-$("#summaryLine").innerHTML =
-  "<span>" +
-  fresh.filter((o) => o.rooms >= 3).length +
-  " with 3+ rooms</span><span>" +
-  fresh.filter((o) => o.rooms < 3).length +
-  " with 2–2½ rooms</span>";
 const inCollection = (o, id = collection) =>
   id === "latest" ? isAddition(o) : o.group === id;
 const collectionNotes = {
@@ -201,4 +186,19 @@ function mapPrice(o, view) {
         ? " estimated / mo"
         : " / mo")
   );
+}
+
+function selectionRules() {
+  const count = homes.filter((o) => o.group === "check").length;
+  return {
+    priceTitle: `Under ${eur(data.limitBelow)} a month`,
+    priceNote:
+      `We prefer under ${eur(data.preferredBelow)} including warm rent and required extras. Electricity, internet and the deposit are separate.` +
+      (count
+        ? ` “${data.groups.check}” lists ${count} with uncertain totals.`
+        : ""),
+    useTitle: "Long-term living",
+    useNote:
+      "We look for well-kept homes with practical layouts. Check the move-in date, kitchen terms and the connection to the station.",
+  };
 }

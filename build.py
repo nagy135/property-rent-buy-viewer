@@ -1,6 +1,7 @@
 """Build a standalone HTML gallery and its content-addressed image directory."""
 
 import argparse
+import base64
 import hashlib
 import io
 import json
@@ -278,7 +279,6 @@ def render(slug, data, photos, thumbnails):
     mode = viewer["mode"]
     buying = mode == "buy"
     brand = escape(viewer["brand"])
-    region = escape(viewer["region"])
     label = "Flats for sale" if buying else "Flats to rent"
 
     def read(name):
@@ -290,10 +290,24 @@ def render(slug, data, photos, thumbnails):
         "plan.css",
         "viewer.css",
         "map.css",
-        "theme.css",
+        "criteria.css",
     ]
     if buying:
         styles.append("mode/buy.css")
+    styles.append("theme.css")
+    fonts = []
+    for family, weights in (
+        ("dm-sans", (400, 600, 700)),
+        ("bricolage-grotesque", (700,)),
+    ):
+        fonts.append("/*" + read(f"vendor/{family}.license") + "*/")
+        for weight in weights:
+            path = WEB / "vendor" / f"{family}-{weight}.woff2"
+            encoded = base64.b64encode(path.read_bytes()).decode("ascii")
+            fonts.append(
+                f"@font-face{{font-family:{family};font-weight:{weight};font-display:swap;"
+                f"src:url(data:font/woff2;base64,{encoded}) format('woff2')}}"
+            )
     leaflet = (
         "/*"
         + read("vendor/LICENSE")
@@ -303,6 +317,7 @@ def render(slug, data, photos, thumbnails):
     )
     app = fill(
         "app.js",
+        CRITERIA_JS=read("criteria.js"),
         MODE=read(f"mode/{mode}.js"),
         IMAGES_JS=read("images.js"),
         MAP_JS=read("map.js"),
@@ -318,11 +333,8 @@ def render(slug, data, photos, thumbnails):
         "template.html",
         SLUG=slug,
         TITLE=brand + " · " + label + " · " + escape(" to ".join(data["route"])),
-        STYLES="\n".join(map(read, styles)),
+        STYLES="\n".join([*fonts, *map(read, styles)]),
         BRAND=brand,
-        KICKER="Flats for sale &nbsp; / &nbsp; " + region
-        if buying
-        else region + " &nbsp; / &nbsp; Rail corridor",
         MINIMUM=str(int(data["nextSearchMinimum"])),
         HELP=help_text,
         AREA_NOTE="<p>" + escape(viewer["areaNote"]) + "</p>"

@@ -72,7 +72,29 @@ def check(browser, slug, live):
         page.goto(url, wait_until="domcontentloaded")
         return page
 
-    page = open_gallery(1366, 920)
+    def check_criteria(page):
+        assert page.locator("header button").count() == 1
+        assert page.locator("header").bounding_box()["height"] <= 44
+        page.click("#conditions")
+        dialog = page.locator("#criteria[open]")
+        assert dialog.evaluate("el => el.scrollWidth <= el.clientWidth")
+        assert data["searchArea"] in dialog.inner_text()
+        budget = data["budget"] if buying else data["limitBelow"]
+        assert f"€{budget:,}" in dialog.inner_text()
+        assert dialog.locator("option").count() == len(data["offers"]) + 1
+        home = data["offers"][-1]
+        dialog.locator("select").select_option(home["id"])
+        match = dialog.locator("#whyMatch")
+        assert home["town"] in match.inner_text()
+        if "worth" in home:
+            assert home["worth"]["reason"] in match.text_content()
+        match.locator("button.link").click()
+        assert not dialog.count()
+        gallery = page.locator("#modal[open] .gallery")
+        assert gallery.get_attribute("data-home") == home["id"]
+        page.keyboard.press("Escape")
+
+    page = open_gallery(1366, 920, color_scheme="light")
     assert json.loads(page.locator("#data").text_content()) == data
     cards = page.locator("#cards article")
     buying = data["viewer"]["mode"] == "buy"
@@ -105,6 +127,8 @@ def check(browser, slug, live):
     assert cards.evaluate_all("(cards)=>cards.map(el=>el.dataset.home)") == [
         o["id"] for o in offers if matches(o)
     ]
+    check_criteria(page)
+    assert page.input_value("#budget") == str(limit)
     page.select_option("#budget", "")
     if offers:
         first = cards.first
@@ -140,6 +164,8 @@ def check(browser, slug, live):
             )
         first.locator(".foot button").click()
         check_worth(page.locator("#modal"))
+        # A hovered Worth tooltip handles Escape before the surrounding dialog.
+        page.mouse.move(0, 0)
         cost = page.locator("#modal .cost").inner_text()
         assert ("Kaufpreis" if buying else "Kaltmiete") in cost
         page.keyboard.press("Escape")
@@ -172,6 +198,18 @@ def check(browser, slug, live):
         page.click("#saved")
     page.close()
     page = open_gallery(390, 844, is_mobile=True, has_touch=True, color_scheme="dark")
+    check_criteria(page)
+    for font in ("bricolage-grotesque", "dm-sans"):
+        assert page.evaluate(
+            """async name => (await document.fonts.load('700 18px ' + name)).length > 0""",
+            font,
+        )
+    for scheme in ("dark", "light", "dark"):
+        page.emulate_media(color_scheme=scheme)
+        page.wait_for_function(
+            "scheme => getComputedStyle(document.documentElement).colorScheme === scheme",
+            arg=scheme,
+        )
     if offers:
         check_worth(page.locator("#cards article").first, touch=True)
         check_share(page, slug, data, live)

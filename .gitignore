@@ -25,3 +25,5 @@
 !/web/vendor/LICENSE
 !/web/vendor/leaflet.js
 !/web/vendor/leaflet.css
+!/web/vendor/*.woff2
+!/web/vendor/*.license
